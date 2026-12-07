@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Reports FGM Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../frontend/css/style.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <div class="admin-layout">
+      <!-- SIDEBAR (same on every admin page) -->
+      <aside class="sidebar">
+        <div class="sb-brand">
+          <div class="sb-icon">🌿</div>
+          <span class="sb-name">FGM Admin Panel</span>
+          <span class="sb-sub">Mandera East Sub-County</span>
+        </div>
+        <nav class="sb-nav">
+          <div class="sb-group">
+            <div class="sb-group-title">Main</div>
+            <a href="home.html"><span class="sb-icon">📊</span> Dashboard</a>
+            <a href="reports.html" class="active"
+              ><span class="sb-icon">📋</span> Manage Reports</a
+            >
+            <a href="awareness.html"
+              ><span class="sb-icon">📚</span> Awareness Content</a
+            >
+          </div>
+          <div class="sb-group" id="adminOnlyNav">
+            <div class="sb-group-title">Administration</div>
+            <a href="users.html"><span class="sb-icon">👥</span> Users</a>
+            <a href="officers.html"
+              ><span class="sb-icon">🛡️</span> Officers & Admins</a
+            >
+          </div>
+          <div class="sb-group">
+            <div class="sb-group-title">Public Site</div>
+            <a href="../frontend/home.html" target="_blank"
+              ><span class="sb-icon">🌐</span> View Site</a
+            >
+          </div>
+        </nav>
+        <div class="sb-footer">
+          <a
+            href="#"
+            id="logoutBtn"
+            style="
+              color: rgba(247, 242, 235, 0.55);
+              font-size: 13px;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            "
+          >
+            🚪 Logout
+          </a>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="admin-main">
+        <!-- Top bar title changes between list and detail view -->
+        <div class="admin-topbar">
+          <h1 id="pageTitle">📋 Manage Reports</h1>
+          <div class="topbar-right">
+            <!-- Back button shown only in detail view -->
+            <button
+              id="backBtn"
+              class="btn btn-ghost btn-sm"
+              style="display: none"
+              onclick="showListView()"
+            >
+              ← Back to List
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-content">
+          <div id="alertBox"></div>
+
+          <!-- ── LIST VIEW: shows filter + table of reports ── -->
+          <div id="listView">
+            <!-- Filter bar -->
+            <div class="admin-filter">
+              <label>Filter:</label>
+
+              <!-- Filter by status -->
+              <select id="filterStatus" onchange="loadReports()">
+                <option value="">All Statuses</option>
+                <option>Pending</option>
+                <option>Under Review</option>
+                <option>Resolved</option>
+                <option>Dismissed</option>
+              </select>
+
+              <!-- Filter by report type -->
+              <select id="filterType" onchange="loadReports()">
+                <option value="">All Types</option>
+                <option>FGM Witnessed</option>
+                <option>FGM Risk</option>
+                <option>Request Help</option>
+                <option>Other</option>
+              </select>
+
+              <!-- Filter by ward -->
+              <select id="filterWard" onchange="loadReports()">
+                <option value="">All Wards</option>
+                <option>Lafey Ward</option>
+                <option>Rhamu Ward</option>
+                <option>Lbihia Ward</option>
+                <option>Arabia Ward</option>
+                <option>Fino Ward</option>
+              </select>
+
+              <button class="btn btn-ghost btn-sm" onclick="clearFilters()">
+                Clear
+              </button>
+            </div>
+
+            <!-- Reports table -->
+            <div class="panel">
+              <div class="panel-head">
+                <h3>
+                  All Reports
+                  <span
+                    id="reportCount"
+                    style="
+                      font-size: 14px;
+                      color: var(--text-muted);
+                      font-weight: 400;
+                    "
+                  ></span>
+                </h3>
+              </div>
+              <div class="table-wrap" style="box-shadow: none; border: none">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Ref Code</th>
+                      <th>Type</th>
+                      <th>Location</th>
+                      <th>Ward</th>
+                      <th>Age</th>
+                      <th>Anon?</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reportsTable">
+                    <tr>
+                      <td colspan="9" style="text-align: center; padding: 28px">
+                        <div class="spinner"></div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <!-- end listView -->
+
+          <!-- ── DETAIL VIEW: shows single report + update form ── -->
+          <div id="detailView" style="display: none">
+            <div class="panel" style="max-width: 820px">
+              <!-- Report header with ref code + status badge -->
+              <div class="panel-head">
+                <h3 id="detailRef">Not available</h3>
+                <span id="detailBadge"></span>
+              </div>
+
+              <div style="padding: 24px">
+                <!-- Key fields grid -->
+                <div class="detail-grid" id="detailMeta"></div>
+
+                <!-- Full description -->
+                <div class="description-block">
+                  <div class="d-label">Description</div>
+                  <p id="detailDesc"></p>
+                </div>
+
+                <!-- Update status form -->
+                <div class="update-panel">
+                  <h4>⚙️ Update Report Status</h4>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>New Status</label>
+                      <select id="newStatus" class="form-control">
+                        <option>Pending</option>
+                        <option>Under Review</option>
+                        <option>Resolved</option>
+                        <option>Dismissed</option>
+                      </select>
+                    </div>
+                    <div
+                      class="form-group"
+                      style="display: flex; align-items: flex-end"
+                    >
+                      <button
+                        class="btn btn-orange"
+                        style="width: 100%; justify-content: center"
+                        onclick="updateStatus()"
+                      >
+                        Update Status
+                      </button>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label
+                      >Officer Notes (private not visible to public)</label
+                    >
+                    <textarea
+                      id="adminNotes"
+                      class="form-control"
+                      rows="3"
+                      placeholder="Add private notes about this case…"
+                    ></textarea>
+                  </div>
+                </div>
+                <!-- end update-panel -->
+              </div>
+            </div>
+          </div>
+          <!-- end detailView -->
+        </div>
+        <!-- end admin-content -->
+      </main>
+    </div>
+    <!-- end admin-layout -->
+
+    <!-- JAVASCRIPT -->
+    <script>
+      /* ── Keep track of which report is open ─────────────────── */
+      let currentReportId = null;
+
+      /* ── Helpers ────────────────────────────────────────────── */
+      function refCode(id) {
+        return "FGM-" + String(id).padStart(5, "0");
+      }
+
+      function formatDate(d) {
+        if (!d) return "Not available";
+        return new Date(d).toLocaleDateString("en-KE", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+      }
+
+      function badge(status) {
+        const map = {
+          Pending: "badge-pending",
+          "Under Review": "badge-review",
+          Resolved: "badge-resolved",
+          Dismissed: "badge-dismissed",
+        };
+        return `<span class="badge ${map[status] || "badge-pending"}">${status}</span>`;
+      }
+
+      function showAlert(msg, type) {
+        const icons = {
+          success: "✅",
+          danger: "❌",
+          warning: "⚠️",
+          info: "ℹ️",
+        };
+        document.getElementById("alertBox").innerHTML = `
+      <div class="alert alert-${type}">
+        <span class="alert-icon">${icons[type] || "ℹ️"}</span>
+        <div>${msg}</div>
+      </div>
+    `;
+      }
+
+      /* ── Check admin session ────────────────────────────────── */
+      async function checkAuth() {
+        try {
+          const res = await fetch("/api/auth/me");
+          const me = await res.json();
+          if (!me.admin) {
+            window.location.href = "../frontend/login.html";
+            return false;
+          }
+          if (me.admin.role !== "admin") {
+            const n = document.getElementById("adminOnlyNav");
+            if (n) n.style.display = "none";
+          }
+          return true;
+        } catch (e) {
+          window.location.href = "../frontend/login.html";
+          return false;
+        }
+      }
+
+      /* Logout button */
+      document
+        .getElementById("logoutBtn")
+        .addEventListener("click", async function (e) {
+          e.preventDefault();
+          await fetch("/api/auth/logout", { method: "POST" });
+          window.location.href = "../frontend/login.html";
+        });
+
+      /* ── Load all reports with filters ─────────────────────── */
+      async function loadReports() {
+        const status = document.getElementById("filterStatus").value;
+        const type = document.getElementById("filterType").value;
+        const ward = document.getElementById("filterWard").value;
+
+        /* Build URL with query parameters */
+        let url = "/api/reports?";
+        if (status) url += "status=" + encodeURIComponent(status) + "&";
+        if (type) url += "type=" + encodeURIComponent(type) + "&";
+        if (ward) url += "ward=" + encodeURIComponent(ward) + "&";
+
+        const tbody = document.getElementById("reportsTable");
+        tbody.innerHTML =
+          '<tr><td colspan="9" style="text-align:center; padding:28px"><div class="spinner"></div></td></tr>';
+
+        try {
+          const res = await fetch(url);
+          const reports = await res.json();
+
+          /* Update count display */
+          document.getElementById("reportCount").textContent =
+            "(" + reports.length + " found)";
+
+          if (reports.length === 0) {
+            tbody.innerHTML =
+              '<tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding:28px">No reports found.</td></tr>';
+            return;
+          }
+
+          /* Build table rows */
+          tbody.innerHTML = reports
+            .map(function (r) {
+              /* Truncate long location names */
+              const loc =
+                r.Location.length > 22
+                  ? r.Location.substring(0, 22) + "…"
+                  : r.Location;
+              return `
+          <tr>
+            <td><strong>${refCode(r.ReportID)}</strong></td>
+            <td>${r.ReportType}</td>
+            <td title="${r.Location}">${loc}</td>
+            <td>${r.Ward || "Not recorded"}</td>
+            <td>${r.VictimAge || "Not recorded"}</td>
+            <td>${r.IsAnonymous ? "🔒" : "👤"}</td>
+            <td>${badge(r.Status)}</td>
+            <td>${formatDate(r.CreatedAt)}</td>
+            <td>
+              <button class="btn btn-orange btn-sm" onclick="viewReport(${r.ReportID})">View</button>
+            </td>
+          </tr>
+        `;
+            })
+            .join("");
+        } catch (error) {
+          tbody.innerHTML =
+            '<tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding:28px">Could not load reports.</td></tr>';
+        }
+      }
+
+      /* ── View a single report (detail view) ─────────────────── */
+      async function viewReport(id) {
+        currentReportId = id;
+
+        /* Switch to detail view */
+        document.getElementById("listView").style.display = "none";
+        document.getElementById("detailView").style.display = "block";
+        document.getElementById("backBtn").style.display = "inline-flex";
+        document.getElementById("pageTitle").textContent = "📄 Report Detail";
+
+        try {
+          const res = await fetch("/api/reports/" + id);
+          const report = await res.json();
+
+          /* Fill in ref code and status badge */
+          document.getElementById("detailRef").textContent = refCode(
+            report.ReportID,
+          );
+          document.getElementById("detailBadge").innerHTML = badge(
+            report.Status,
+          );
+          document.getElementById("detailDesc").textContent =
+            report.Description;
+
+          /* Pre-fill the update form */
+          document.getElementById("newStatus").value = report.Status;
+          document.getElementById("adminNotes").value = report.AdminNotes || "";
+
+          /* Build the detail fields grid */
+          const fields = [
+            ["Report Type", report.ReportType],
+            ["Incident Date", formatDate(report.IncidentDate)],
+            ["Location", report.Location],
+            ["Ward", report.Ward || "Not recorded"],
+            ["Victim Age", report.VictimAge || "Not recorded"],
+            ["Anonymous", report.IsAnonymous ? "🔒 Yes" : "👤 No"],
+            [
+              "Reported By",
+              report.IsAnonymous ? "Anonymous" : report.Username || "Not recorded",
+            ],
+            ["Submitted", formatDate(report.CreatedAt)],
+          ];
+
+          document.getElementById("detailMeta").innerHTML = fields
+            .map(function (f) {
+              return `
+          <div class="detail-field">
+            <div class="d-label">${f[0]}</div>
+            <div class="d-value">${f[1]}</div>
+          </div>
+        `;
+            })
+            .join("");
+        } catch (error) {
+          showAlert("Could not load report details.", "danger");
+        }
+      }
+
+      /* ── Update report status ───────────────────────────────── */
+      async function updateStatus() {
+        const status = document.getElementById("newStatus").value;
+        const notes = document.getElementById("adminNotes").value;
+
+        try {
+          const res = await fetch("/api/reports/" + currentReportId, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: status, admin_notes: notes }),
+          });
+          const result = await res.json();
+
+          if (result.error) {
+            showAlert(result.error, "danger");
+          } else {
+            /* Update the badge shown in the header */
+            document.getElementById("detailBadge").innerHTML = badge(status);
+            showAlert(
+              "Report status updated to <strong>" +
+                status +
+                "</strong> successfully.",
+              "success",
+            );
+          }
+        } catch (error) {
+          showAlert("Could not update report.", "danger");
+        }
+      }
+
+      /* ── Go back to the list ────────────────────────────────── */
+      function showListView() {
+        document.getElementById("listView").style.display = "block";
+        document.getElementById("detailView").style.display = "none";
+        document.getElementById("backBtn").style.display = "none";
+        document.getElementById("pageTitle").textContent = "📋 Manage Reports";
+        document.getElementById("alertBox").innerHTML = "";
+      }
+
+      /* ── Clear all filters ──────────────────────────────────── */
+      function clearFilters() {
+        document.getElementById("filterStatus").value = "";
+        document.getElementById("filterType").value = "";
+        document.getElementById("filterWard").value = "";
+        loadReports();
+      }
+
+      /* ── Check if a specific report ID is in the URL ─────────
+     e.g. reports.html?view=3 will open report 3 directly */
+      function checkUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        const viewId = params.get("view");
+        if (viewId) {
+          viewReport(parseInt(viewId));
+        }
+        /* Also check for status filter in URL */
+        const statusParam = params.get("status");
+        if (statusParam) {
+          document.getElementById("filterStatus").value = statusParam;
+        }
+      }
+
+      /* ── Run on page load ───────────────────────────────────── */
+      document.addEventListener("DOMContentLoaded", async function () {
+        const ok = await checkAuth();
+        if (ok) {
+          await loadReports();
+          checkUrlParams(); /* Check if a specific report should be opened */
+        }
+      });
+    </script>
+  </body>
+</html>

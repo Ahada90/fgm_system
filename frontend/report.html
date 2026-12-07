@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submit Report | FGM Awareness System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- NAVIGATION (same on every page) -->
+    <nav class="navbar">
+      <div class="nav-inner">
+        <a href="home.html" class="nav-brand">
+          <div class="emblem">🌿</div>
+          <div>
+            <span class="brand-name">FGM Awareness System</span>
+            <span class="brand-sub">Mandera East Sub-County, Kenya</span>
+          </div>
+        </a>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="nav-links" id="navLinks">
+          <a href="home.html" data-i18n="nav_home">Home</a>
+          <a href="learn.html" data-i18n="nav_learn">Learn About FGM</a>
+          <a href="awareness.html" data-i18n="nav_resources">Resources</a>
+          <a href="report.html" class="nav-report active" data-i18n="nav_report"
+            >Report Case</a
+          >
+          <a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a>
+          <a href="login.html" data-i18n="nav_login">Login</a>
+          <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">
+            Soomaali 🇸🇴
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <div class="header-inner">
+        <h1 data-i18n="report_page_title">Submit Anonymous Report</h1>
+        <p data-i18n="report_page_sub">
+          Your identity is protected. No personal details required. All reports
+          are encrypted.
+        </p>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <section class="section">
+      <div class="container">
+        <!-- Success state, hidden until the form is submitted -->
+        <div id="successState" class="success-state" style="display: none">
+          <div class="big-icon">✅</div>
+          <h2 data-i18n="success_title">Report Submitted Successfully!</h2>
+          <p data-i18n="success_text">
+            Thank you for your courage. Your report has been received and will
+            be reviewed by our field officers.
+          </p>
+
+          <!-- Reference code box -->
+          <div class="ref-box">
+            <div class="ref-label" data-i18n="ref_label">
+              Your Reference Code
+            </div>
+            <div class="ref-code" id="refCodeDisplay">Not available</div>
+          </div>
+
+          <div
+            style="
+              display: flex;
+              gap: 14px;
+              justify-content: center;
+              flex-wrap: wrap;
+            "
+          >
+            <button
+              class="btn btn-green"
+              onclick="resetForm()"
+              data-i18n="btn_another"
+            >
+              Submit Another Report
+            </button>
+            <a
+              href="awareness.html"
+              class="btn btn-ghost"
+              data-i18n="btn_read_aware"
+              >📚 Read Awareness Resources</a
+            >
+          </div>
+        </div>
+
+        <!-- Form state, visible by default -->
+        <div id="formState">
+          <!-- Privacy Notice Banner -->
+          <div class="privacy-banner">
+            <div class="p-icon">🔒</div>
+            <div>
+              <h4 data-i18n="privacy_title">Your Privacy is Fully Protected</h4>
+              <p data-i18n="privacy_text">
+                No login needed. Reports are encrypted and only accessible to
+                authorised officers. Anonymous reporting is encouraged and safe.
+              </p>
+            </div>
+          </div>
+
+          <!-- Alert box (hidden until there's an error or message) -->
+          <div id="alertBox"></div>
+
+          <!-- THE REPORT FORM -->
+          <div class="form-box wide">
+            <h2 data-i18n="report_form_title">FGM Incident Report Form</h2>
+            <p class="form-subtitle" data-i18n="report_form_sub">
+              Fill in as much detail as possible. Fields marked * are required.
+            </p>
+
+            <form id="reportForm" novalidate>
+              <!-- Row 1: Report Type + Date -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="reportType">
+                    <span data-i18n="lbl_type">Report Type *</span>
+                  </label>
+                  <select
+                    id="reportType"
+                    name="report_type"
+                    class="form-control"
+                    required
+                  >
+                    <option value="" data-i18n="opt_select">Select an option</option>
+                    <option value="FGM Witnessed" data-i18n="opt_witnessed">
+                      FGM Witnessed / Has Occurred
+                    </option>
+                    <option value="FGM Risk" data-i18n="opt_risk">
+                      Girl at Risk of FGM
+                    </option>
+                    <option value="Request Help" data-i18n="opt_help">
+                      Request Help / Support
+                    </option>
+                    <option value="Other" data-i18n="opt_other">Other</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="incidentDate">
+                    <span data-i18n="lbl_date">Date of Incident *</span>
+                  </label>
+                  <!-- max attribute set by JS to prevent future dates -->
+                  <input
+                    type="date"
+                    id="incidentDate"
+                    name="incident_date"
+                    class="form-control"
+                    required
+                  />
+                </div>
+              </div>
+              <!-- end form-row -->
+
+              <!-- Row 2: Location + Ward -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="location">
+                    <span data-i18n="lbl_location">Specific Location *</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    class="form-control"
+                    placeholder="e.g. Rhamu Town, Bulla Hawa Village"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="ward">
+                    <span data-i18n="lbl_ward">Ward / Sub-Location</span>
+                  </label>
+                  <select id="ward" name="ward" class="form-control">
+                    <option value="" data-i18n="opt_select">Select an option</option>
+                    <option value="Lafey Ward" data-i18n="ward_lafey">
+                      Lafey Ward
+                    </option>
+                    <option value="Rhamu Ward" data-i18n="ward_rhamu">
+                      Rhamu Ward
+                    </option>
+                    <option value="Bulla Hawa Ward" data-i18n="ward_bulla">
+                      Bulla Hawa Ward
+                    </option>
+                    <option value="Arabia Ward" data-i18n="ward_arabia">
+                      Arabia Ward
+                    </option>
+                    <option value="Fino Ward" data-i18n="ward_fino">
+                      Fino Ward
+                    </option>
+                    <option value="Other" data-i18n="ward_other">
+                      Other / Not Sure
+                    </option>
+                  </select>
+                </div>
+              </div>
+              <!-- end form-row -->
+
+              <!-- Age range -->
+              <div class="form-group">
+                <label for="victimAge">
+                  <span data-i18n="lbl_age">Approximate Age of Victim</span>
+                </label>
+                <select id="victimAge" name="victim_age" class="form-control">
+                  <option value="" data-i18n="opt_select">Select an option</option>
+                  <option value="Below 12" data-i18n="age_u12">
+                    Below 12 years
+                  </option>
+                  <option value="12-14" data-i18n="age_12">
+                    12 – 14 years
+                  </option>
+                  <option value="15-18" data-i18n="age_15">
+                    15 – 18 years
+                  </option>
+                  <option value="Above 18" data-i18n="age_a18">
+                    Above 18 years
+                  </option>
+                  <option value="Unknown" data-i18n="age_unk">Unknown</option>
+                </select>
+              </div>
+
+              <!-- Description (most important field) -->
+              <div class="form-group">
+                <label for="description">
+                  <span data-i18n="lbl_desc">Description *</span>
+                </label>
+                <textarea
+                  id="description"
+                  name="description"
+                  class="form-control"
+                  rows="6"
+                  placeholder="Describe what you observed, heard, or know. Include relevant details such as community pressures, immediate risks, and people involved."
+                  required
+                ></textarea>
+                <div class="field-hint" data-i18n="desc_hint">
+                  Minimum 20 characters. Do not include your own name.
+                </div>
+              </div>
+
+              <!-- Anonymous checkbox -->
+              <label class="form-check" style="margin-bottom: 26px">
+                <input
+                  type="checkbox"
+                  id="isAnonymous"
+                  name="is_anonymous"
+                  checked
+                />
+                <span data-i18n="lbl_anon"
+                  >Submit anonymously (recommended; your identity will not be
+                  recorded)</span
+                >
+              </label>
+
+              <!-- Submit button -->
+              <button
+                type="submit"
+                class="btn btn-orange btn-lg"
+                id="submitBtn"
+                style="width: 100%; justify-content: center"
+                data-i18n="btn_submit_report"
+              >
+                📣 Submit Report Securely
+              </button>
+
+              <!-- Footer note -->
+              <p
+                style="
+                  text-align: center;
+                  font-size: 13px;
+                  color: var(--text-muted);
+                  margin-top: 14px;
+                "
+                data-i18n="footer_note"
+              >
+                🔐 Encrypted & secure. For emergencies call 116 or 999.
+              </p>
+            </form>
+          </div>
+          <!-- end form-box -->
+        </div>
+        <!-- end formState -->
+      </div>
+      <!-- end container -->
+    </section>
+
+    <!-- FOOTER (simplified version) -->
+    <footer class="footer">
+      <div class="footer-bottom" style="max-width: 1200px; margin: 0 auto">
+        <span
+          >© 2025
+          <span data-i18n="footer_copy"
+            >FGM Awareness & Reporting System</span
+          ></span
+        >
+        <span
+          >Emergency:
+          <strong style="color: var(--orange-light)">116</strong></span
+        >
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT (embedded in this HTML file) -->
+    <script src="js/lang.js"></script>
+    <script src="js/session.js"></script>
+
+    <script>
+      /* ── Setup ─────────────────────────────────────────────── */
+
+      /* Hamburger menu */
+      document
+        .getElementById("hamburger")
+        .addEventListener("click", function () {
+          document.getElementById("navLinks").classList.toggle("open");
+        });
+
+      /* Set max date to today (cannot report future incidents) */
+      document.getElementById("incidentDate").max = new Date()
+        .toISOString()
+        .split("T")[0];
+
+      /* Also apply translations to dropdown options after load */
+      document.addEventListener("DOMContentLoaded", applyTranslations);
+
+      /* ── Show Alert Message ─────────────────────────────────── */
+      /* type can be: 'success', 'danger', 'warning', 'info' */
+      function showAlert(message, type) {
+        const icons = {
+          success: "✅",
+          danger: "❌",
+          warning: "⚠️",
+          info: "ℹ️",
+        };
+        document.getElementById("alertBox").innerHTML = `
+      <div class="alert alert-${type}">
+        <span class="alert-icon">${icons[type] || "ℹ️"}</span>
+        <span>${message}</span>
+      </div>
+    `;
+        /* Scroll to the alert so user can see it */
+        document
+          .getElementById("alertBox")
+          .scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      /* ── Handle Form Submission ─────────────────────────────── */
+      document
+        .getElementById("reportForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault(); /* Stop the page from reloading */
+
+          /* --- Collect all form values --- */
+          const formData = {
+            report_type: document.getElementById("reportType").value,
+            incident_date: document.getElementById("incidentDate").value,
+            location: document.getElementById("location").value.trim(),
+            ward: document.getElementById("ward").value,
+            victim_age: document.getElementById("victimAge").value,
+            description: document.getElementById("description").value.trim(),
+            is_anonymous: document.getElementById("isAnonymous").checked,
+          };
+
+          /* --- Client-side validation --- */
+          if (!formData.report_type) {
+            showAlert(t("lbl_type") + " is required.", "warning");
+            return; /* Stop here */
+          }
+          if (!formData.incident_date) {
+            showAlert(t("lbl_date") + " is required.", "warning");
+            return;
+          }
+          if (!formData.location) {
+            showAlert(t("lbl_location") + " is required.", "warning");
+            return;
+          }
+          if (formData.description.length < 20) {
+            showAlert(t("desc_hint"), "warning");
+            return;
+          }
+
+          /* --- Disable the button to prevent double-submit --- */
+          const btn = document.getElementById("submitBtn");
+          btn.disabled = true;
+          btn.textContent = "⏳ " + t("loading");
+
+          try {
+            /* --- Send data to the backend API --- */
+            const response = await fetch("/api/reports", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(formData),
+            });
+
+            const result = await response.json();
+
+            if (result.error) {
+              /* Show error from server */
+              showAlert(result.error, "danger");
+            } else {
+              /* Show the reference code and success message */
+              document.getElementById("refCodeDisplay").textContent =
+                result.refCode;
+              document.getElementById("formState").style.display = "none";
+              document.getElementById("successState").style.display = "block";
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              applyTranslations(); /* Translate the success state */
+            }
+          } catch (error) {
+            /* Network error (server not running) */
+            showAlert(
+              "Could not connect to server. Please try again or call 116.",
+              "danger",
+            );
+          }
+
+          /* Re-enable the button */
+          btn.disabled = false;
+          btn.innerHTML = t("btn_submit_report");
+        });
+
+      /* ── Reset form after success ───────────────────────────── */
+      function resetForm() {
+        document.getElementById("reportForm").reset();
+        document.getElementById("alertBox").innerHTML = "";
+        document.getElementById("successState").style.display = "none";
+        document.getElementById("formState").style.display = "block";
+        /* Reset the date max */
+        document.getElementById("incidentDate").max = new Date()
+          .toISOString()
+          .split("T")[0];
+      }
+    </script>
+  </body>
+</html>

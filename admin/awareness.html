@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Awareness Content FGM Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../frontend/css/style.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <div class="admin-layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sb-brand">
+          <div class="sb-icon">🌿</div>
+          <span class="sb-name">FGM Admin Panel</span>
+          <span class="sb-sub">Mandera East Sub-County</span>
+        </div>
+        <nav class="sb-nav">
+          <div class="sb-group">
+            <div class="sb-group-title">Main</div>
+            <a href="home.html"><span class="sb-icon">📊</span> Dashboard</a>
+            <a href="reports.html"
+              ><span class="sb-icon">📋</span> Manage Reports</a
+            >
+            <a href="awareness.html" class="active"
+              ><span class="sb-icon">📚</span> Awareness Content</a
+            >
+          </div>
+          <div class="sb-group" id="adminOnlyNav">
+            <div class="sb-group-title">Administration</div>
+            <a href="users.html"><span class="sb-icon">👥</span> Users</a>
+            <a href="officers.html"
+              ><span class="sb-icon">🛡️</span> Officers & Admins</a
+            >
+          </div>
+        </nav>
+        <div class="sb-footer">
+          <a
+            href="#"
+            id="logoutBtn"
+            style="
+              color: rgba(247, 242, 235, 0.55);
+              font-size: 13px;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            "
+          >
+            🚪 Logout
+          </a>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="admin-main">
+        <div class="admin-topbar">
+          <h1>📚 Awareness Content</h1>
+        </div>
+
+        <div class="admin-content">
+          <div id="alertBox"></div>
+
+          <!-- Add new article form -->
+          <div class="admin-form-box">
+            <h3>➕ Add New Article</h3>
+            <form id="addForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="aTitle">Title <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="aTitle"
+                    class="form-control"
+                    placeholder="Article title"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="aCat">Category <span class="req">*</span></label>
+                  <select id="aCat" class="form-control" required>
+                    <option value="">Select an option</option>
+                    <option>Health Risks</option>
+                    <option>Legal Framework</option>
+                    <option>Community Support</option>
+                    <option>Statistics</option>
+                    <option>FAQs</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="aBody">Content <span class="req">*</span></label>
+                <textarea
+                  id="aBody"
+                  class="form-control"
+                  rows="5"
+                  placeholder="Article content (minimum 30 characters)…"
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-orange" id="addBtn">
+                ➕ Publish Article
+              </button>
+            </form>
+          </div>
+
+          <!-- Articles table -->
+          <div class="panel">
+            <div class="panel-head">
+              <h3>
+                All Articles
+                <span
+                  id="articleCount"
+                  style="
+                    font-size: 14px;
+                    color: var(--text-muted);
+                    font-weight: 400;
+                  "
+                ></span>
+              </h3>
+            </div>
+            <div class="table-wrap" style="box-shadow: none; border: none">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Added By</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="articlesTable">
+                  <tr>
+                    <td colspan="7" style="text-align: center; padding: 28px">
+                      <div class="spinner"></div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+      function showAlert(msg, type) {
+        const icons = {
+          success: "✅",
+          danger: "❌",
+          warning: "⚠️",
+          info: "ℹ️",
+        };
+        document.getElementById("alertBox").innerHTML =
+          `<div class="alert alert-${type}"><span class="alert-icon">${icons[type] || "ℹ️"}</span><div>${msg}</div></div>`;
+      }
+
+      function formatDate(d) {
+        if (!d) return "Not available";
+        return new Date(d).toLocaleDateString("en-KE", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+      }
+
+      async function checkAuth() {
+        try {
+          const res = await fetch("/api/auth/me");
+          const me = await res.json();
+          if (!me.admin) {
+            window.location.href = "../frontend/login.html";
+            return false;
+          }
+          if (me.admin.role !== "admin") {
+            const n = document.getElementById("adminOnlyNav");
+            if (n) n.style.display = "none";
+          }
+          return true;
+        } catch (e) {
+          window.location.href = "../frontend/login.html";
+          return false;
+        }
+      }
+
+      document
+        .getElementById("logoutBtn")
+        .addEventListener("click", async function (e) {
+          e.preventDefault();
+          await fetch("/api/auth/logout", { method: "POST" });
+          window.location.href = "../frontend/login.html";
+        });
+
+      /* Load all articles */
+      async function loadArticles() {
+        const tbody = document.getElementById("articlesTable");
+        try {
+          const res = await fetch("/api/awareness/all");
+          const articles = await res.json();
+          document.getElementById("articleCount").textContent =
+            "(" + articles.length + " total)";
+
+          if (articles.length === 0) {
+            tbody.innerHTML =
+              '<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:28px">No articles yet.</td></tr>';
+            return;
+          }
+
+          tbody.innerHTML = articles
+            .map(function (a) {
+              const pubBadge = a.IsPublished
+                ? '<span class="badge badge-resolved">✅ Published</span>'
+                : '<span class="badge badge-dismissed">🚫 Hidden</span>';
+              return `
+          <tr>
+            <td>${a.ContentID}</td>
+            <td><strong>${a.Title}</strong></td>
+            <td>${a.Category}</td>
+            <td>${pubBadge}</td>
+            <td>${a.AdminName || "Not recorded"}</td>
+            <td>${formatDate(a.CreatedAt)}</td>
+            <td style="display:flex; gap:6px">
+              <button class="article-toggle-btn" onclick="toggleArticle(${a.ContentID})">
+                ${a.IsPublished ? "🚫 Hide" : "✅ Show"}
+              </button>
+              <button class="btn btn-red btn-sm" onclick="deleteArticle(${a.ContentID}, '${a.Title.replace(/'/g, "\\'")}')">
+                🗑️
+              </button>
+            </td>
+          </tr>
+        `;
+            })
+            .join("");
+        } catch (error) {
+          tbody.innerHTML =
+            '<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:28px">Could not load articles.</td></tr>';
+        }
+      }
+
+      /* Add new article */
+      document
+        .getElementById("addForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const title = document.getElementById("aTitle").value.trim();
+          const cat = document.getElementById("aCat").value;
+          const body = document.getElementById("aBody").value.trim();
+
+          if (!title || !cat || body.length < 30) {
+            showAlert(
+              "Please fill all fields. Body must be at least 30 characters.",
+              "warning",
+            );
+            return;
+          }
+
+          const btn = document.getElementById("addBtn");
+          btn.disabled = true;
+          btn.textContent = "⏳ Publishing…";
+
+          try {
+            const res = await fetch("/api/awareness", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ title, category: cat, body }),
+            });
+            const result = await res.json();
+
+            if (result.error) {
+              showAlert(result.error, "danger");
+            } else {
+              showAlert("Article published successfully!", "success");
+              e.target.reset(); /* Clear the form */
+              loadArticles(); /* Refresh the table */
+            }
+          } catch (error) {
+            showAlert("Could not save article.", "danger");
+          }
+
+          btn.disabled = false;
+          btn.textContent = "➕ Publish Article";
+        });
+
+      /* Toggle article visibility */
+      async function toggleArticle(id) {
+        await fetch("/api/awareness/" + id + "/toggle", { method: "PUT" });
+        loadArticles(); /* Refresh */
+      }
+
+      /* Delete article */
+      async function deleteArticle(id, title) {
+        if (!confirm('Delete article "' + title + '" permanently?')) return;
+        await fetch("/api/awareness/" + id, { method: "DELETE" });
+        showAlert("Article deleted.", "success");
+        loadArticles();
+      }
+
+      document.addEventListener("DOMContentLoaded", async function () {
+        const ok = await checkAuth();
+        if (ok) loadArticles();
+      });
+    </script>
+  </body>
+</html>

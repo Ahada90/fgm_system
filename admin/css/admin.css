@@ -1,0 +1,300 @@
+/* ============================================================
+   FILE: admin/css/admin.css
+   Admin Panel Styles
+   This file adds admin-specific styles on top of the main
+   frontend/css/style.css file.
+   Linked in every admin HTML page AFTER style.css.
+   ============================================================ */
+
+
+/* ── Hide the public navbar inside admin pages ── */
+/* Admin has its own sidebar navigation instead */
+.navbar { display: none; }
+
+
+/* ── Admin two-column layout ── */
+/* Sidebar on the left, main content on the right */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+
+/* ── Sidebar ── */
+.sidebar {
+  width: 255px;
+  background: var(--green-dark);
+  flex-shrink: 0;             /* don't let it shrink */
+  display: flex;
+  flex-direction: column;
+  position: sticky;           /* stays in place while you scroll */
+  top: 0;
+  height: 100vh;              /* full viewport height */
+  overflow-y: auto;           /* scroll if content is too tall */
+}
+
+/* Sidebar brand/logo area */
+.sb-brand {
+  padding: 26px 20px 20px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.sb-brand .sb-icon { font-size: 30px; margin-bottom: 8px; }
+.sb-brand .sb-name {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: var(--cream);
+  display: block;
+  line-height: 1.2;
+}
+.sb-brand .sb-sub {
+  font-size: 11px;
+  color: rgba(247,242,235,.4);
+  display: block;
+  margin-top: 2px;
+}
+
+/* Sidebar navigation links */
+.sb-nav {
+  flex: 1;
+  padding: 16px 12px;
+}
+.sb-group { margin-bottom: 24px; }
+
+/* Small heading above a group of links */
+.sb-group-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(247,242,235,.3);
+  padding: 0 10px;
+  margin-bottom: 6px;
+}
+
+/* Each nav link */
+.sb-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: rgba(247,242,235,.68);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 2px;
+  transition: var(--transition);
+}
+.sb-nav a:hover,
+.sb-nav a.active {
+  background: rgba(255,255,255,.12);
+  color: var(--cream);
+}
+.sb-nav a .sb-icon {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Sidebar footer (logout button area) */
+.sb-footer {
+  padding: 14px 12px;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+
+
+/* ── Admin main content area ── */
+.admin-main {
+  flex: 1;
+  background: var(--page-bg);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;               /* prevents overflow on small screens */
+}
+
+/* Top bar inside admin */
+.admin-topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--cream-dark);
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-: 10;
+  box-shadow: var(--shadow-sm);
+}
+.admin-topbar h1 {
+  font-family: var(--font-heading);
+  font-size: 21px;
+  color: var(--green-dark);
+}
+
+/* Right side of topbar (user info + buttons) */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.topbar-right .admin-name {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Main content padding */
+.admin-content { padding: 28px 30px; flex: 1; }
+
+
+/* ── Admin dashboard stat cards ── */
+/* Slightly larger grid than public dashboard */
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+
+/* ── Admin form styling ── */
+/* Slightly more compact than public forms */
+.admin-form-box {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--cream-dark);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+.admin-form-box h3 {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  color: var(--green-dark);
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--cream-dark);
+}
+
+
+/* ── Admin filter bar ── */
+.admin-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--white);
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--cream-dark);
+  margin-bottom: 20px;
+}
+.admin-filter label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.admin-filter select,
+.admin-filter input {
+  padding: 8px 12px;
+  border: 1.5px solid var(--cream-dark);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-family: var(--font-main);
+  color: var(--text-dark);
+  background: var(--page-bg);
+  outline: none;
+  transition: var(--transition);
+}
+.admin-filter select:focus,
+.admin-filter input:focus {
+  border-color: var(--green-mid);
+}
+
+
+/* ── Report detail view ── */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.detail-field .d-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.detail-field .d-value {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+/* Description block in report detail */
+.description-block {
+  background: var(--page-bg);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  margin-bottom: 22px;
+}
+.description-block .d-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.description-block p {
+  font-size: 15px;
+  color: var(--text-soft);
+  line-height: 1.85;
+}
+
+/* Update status panel inside report detail */
+.update-panel {
+  background: #fdf5e0;
+  border: 1.5px solid #e0c870;
+  border-radius: var(--radius-sm);
+  padding: 22px;
+}
+.update-panel h4 {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: var(--green-dark);
+  margin-bottom: 14px;
+}
+
+
+/* ── Admin awareness article card ── */
+/* Used in awareness management table */
+.article-toggle-btn {
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 50px;
+  cursor: pointer;
+  border: 1.5px solid var(--cream-dark);
+  background: var(--white);
+  color: var(--text-muted);
+  font-family: var(--font-main);
+  transition: var(--transition);
+}
+.article-toggle-btn:hover {
+  background: var(--green-dark);
+  color: white;
+  border-color: var(--green-dark);
+}
+
+
+/* ── Responsive: hide sidebar on mobile ── */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .admin-main { width: 100%; }
+  .admin-content { padding: 18px; }
+  .admin-topbar { padding: 13px 18px; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .admin-stats { grid-template-columns: 1fr 1fr; }
+}

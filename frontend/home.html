@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Basic page setup -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FGM Awareness & Reporting System | Mandera East</title>
+
+    <!-- Google Fonts: Lora (headings) + DM Sans (body text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Our stylesheet (separate CSS file) -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ============================================================
+     NAVIGATION BAR
+     Appears on every page. Contains logo, links, language button.
+     ============================================================ -->
+    <nav class="navbar">
+      <div class="nav-inner">
+        <!-- Logo / Brand -->
+        <a href="home.html" class="nav-brand">
+          <div class="emblem">🌿</div>
+          <div>
+            <span class="brand-name">FGM Awareness System</span>
+            <span class="brand-sub">Mandera East Sub-County, Kenya</span>
+          </div>
+        </a>
+
+        <!-- Hamburger button (visible on mobile) -->
+        <div class="hamburger" id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </div>
+
+        <!-- Navigation links -->
+        <div class="nav-links" id="navLinks">
+          <a href="/frontend/home.html" class="active" data-i18n="nav_home">Home</a>
+          <a href="/frontend/learn.html" data-i18n="nav_learn">Learn About FGM</a>
+          <a href="/frontend/awareness.html" data-i18n="nav_resources">Resources</a>
+          <a href="/frontend/report.html" class="nav-report" data-i18n="nav_report"
+            >Report Case</a
+          >
+          <a href="/frontend/login.html" data-i18n="nav_login">Login</a>
+
+          <!-- Language toggle button -->
+          <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">
+            Somali
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============================================================
+     HERO SECTION
+     Big banner at the top of the home page
+     ============================================================ -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <!-- Small badge above title -->
+          <div class="hero-badge" data-i18n="hero_badge">
+            Safe · Confidential · Anonymous
+          </div>
+
+          <!-- Main title -->
+          <h1 data-i18n="hero_title">Protect Girls. Report Safely. End FGM.</h1>
+
+          <!-- Subtitle description -->
+          <p class="subtitle" data-i18n="hero_subtitle">
+            A secure digital platform for anonymous FGM reporting and verified
+            educational resources in Mandera East Sub-County, Kenya.
+          </p>
+
+          <!-- Action buttons -->
+          <div class="hero-actions">
+            <a
+              href="report.html"
+              class="btn btn-orange btn-lg"
+              data-i18n="hero_btn_report"
+              >📣 Report a Case</a
+            >
+            <a
+              href="learn.html"
+              class="btn btn-white-outline btn-lg"
+              data-i18n="hero_btn_learn"
+              >📖 Learn More</a
+            >
+          </div>
+          <p class="hero-photo-credit" data-i18n="hero_photo_credit">
+            Community action against FGM · Photo: EPA
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     LIVE STATISTICS BAR
+     Shows numbers from the database (loaded by JavaScript below)
+     ============================================================ -->
+    <div class="stats-bar">
+      <div class="stats-inner">
+        <!-- Static stat: prevalence rate (not from DB) -->
+        <div class="stat-item">
+          <div class="stat-num red">95.9%</div>
+          <div class="stat-lbl" data-i18n="stat_prevalence">
+            FGM Prevalence in Mandera County
+          </div>
+        </div>
+
+        <!-- Dynamic stats loaded from API -->
+        <div class="stat-item">
+          <div class="stat-num" id="statTotal">...</div>
+          <div class="stat-lbl" data-i18n="stat_reports">
+            Total Reports Submitted
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num orange" id="statPending">...</div>
+          <div class="stat-lbl" data-i18n="stat_pending">
+            Reports Pending Review
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num gold" id="statResolved">...</div>
+          <div class="stat-lbl" data-i18n="stat_resolved">Cases Resolved</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">116</div>
+          <div class="stat-lbl" data-i18n="stat_helpline">
+            National Helpline (Free 24/7)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section image-showcase">
+      <div class="container">
+        <div class="section-head centered">
+          <div class="section-tag" data-i18n="gallery_tag">Community Voices</div>
+          <h2 data-i18n="gallery_title">Protect girls. Defend rights. End FGM together.</h2>
+          <p data-i18n="gallery_subtitle">
+            A community-wide call to amplify awareness, defend human rights, and
+            support healthier futures for every girl.
+          </p>
+        </div>
+
+        <div class="showcase-grid">
+          <figure class="showcase-card showcase-card-poster">
+            <img src="images/sayno.PNG" alt="Campaign poster saying no to female genital mutilation" data-i18n-alt="gallery_sayno_alt" loading="lazy" />
+            <figcaption data-i18n="gallery_sayno">Say No to FGM</figcaption>
+          </figure>
+
+          <figure class="showcase-card showcase-card-poster featured">
+            <img src="images/rights.PNG" alt="Campaign poster highlighting girls' rights" data-i18n-alt="gallery_rights_alt" loading="lazy" />
+            <figcaption data-i18n="gallery_rights">Girls' Rights Matter</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     HOW IT WORKS SECTION
+     Explains the 6-step process to community members
+     ============================================================ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head centered">
+          <div class="section-tag">How It Works / Sida U Shaqayso</div>
+          <h2 data-i18n="how_title">How This System Works</h2>
+          <p data-i18n="how_subtitle">
+            Simple, safe and effective for Mandera East communities.
+          </p>
+        </div>
+
+        <!-- 6 cards in a grid -->
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon icon-orange">📣</div>
+            <h3 data-i18n="card_report_title">Report Anonymously</h3>
+            <p data-i18n="card_report_text">
+              Submit a report without revealing your identity. No account
+              needed. Your report is encrypted and confidential.
+            </p>
+            <a href="report.html" class="card-link" data-i18n="btn_report"
+              >Report Now →</a
+            >
+          </div>
+
+          <div class="card">
+            <div class="card-icon icon-green">🔍</div>
+            <h3 data-i18n="card_review_title">Officers Review</h3>
+            <p data-i18n="card_review_text">
+              Trained field officers receive and review each report. Cases are
+              prioritised and tracked to resolution.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon icon-gold">⚡</div>
+            <h3 data-i18n="card_respond_title">Coordinated Response</h3>
+            <p data-i18n="card_respond_text">
+              Health workers, NGOs, and law enforcement coordinate timely action
+              to protect girls at risk.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon icon-sand">📚</div>
+            <h3 data-i18n="card_educate_title">Access Awareness</h3>
+            <p data-i18n="card_educate_text">
+              Browse verified educational content on health risks, Kenya's laws,
+              and community support.
+            </p>
+            <a href="awareness.html" class="card-link" data-i18n="btn_learn"
+              >Learn More →</a
+            >
+          </div>
+
+          <div class="card">
+            <div class="card-icon icon-green">📊</div>
+            <h3 data-i18n="card_data_title">Data-Driven Action</h3>
+            <p data-i18n="card_data_text">
+              Stakeholders view dashboards showing FGM trends by ward and
+              village to plan better interventions.
+            </p>
+            <a href="dashboard.html" class="card-link">View Dashboard →</a>
+          </div>
+
+          <div class="card">
+            <div class="card-icon icon-orange">🔒</div>
+            <h3 data-i18n="card_privacy_title">Privacy Protected</h3>
+            <p data-i18n="card_privacy_text">
+              Role-based access ensures only authorised officers can view
+              sensitive case details.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     AWARENESS PREVIEW SECTION
+     Shows 3 latest articles fetched from the database
+     ============================================================ -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">Education</div>
+          <h2 data-i18n="awareness_title">Latest Awareness Resources</h2>
+          <p data-i18n="awareness_sub">
+            Verified, culturally sensitive information for Mandera East
+            communities
+          </p>
+        </div>
+
+        <!-- Articles will be loaded here by JavaScript -->
+        <div class="awareness-grid" id="previewArticles">
+          <div class="spinner-box">
+            <div class="spinner"></div>
+            <p data-i18n="loading">Loading…</p>
+          </div>
+        </div>
+
+        <!-- Buttons to see more -->
+        <div
+          style="
+            text-align: center;
+            margin-top: 32px;
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+          "
+        >
+          <a href="learn.html" class="btn btn-green" data-i18n="btn_learn_fgm"
+            >📖 Learn Everything About FGM</a
+          >
+          <a
+            href="awareness.html"
+            class="btn btn-ghost"
+            data-i18n="btn_all_resources"
+            >📚 View All Resources</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     CALL TO ACTION BAND
+     Dark green band urging people to report
+     ============================================================ -->
+    <section class="section section-dark" style="text-align: center">
+      <div class="container">
+        <h2
+          style="
+            font-family: var(--font-heading);
+            font-size: clamp(22px, 3.5vw, 32px);
+            color: var(--cream);
+            margin-bottom: 14px;
+          "
+          data-i18n="cta_title"
+        >
+          Know a Girl at Risk? Report Now. It's Safe.
+        </h2>
+        <p
+          style="
+            font-size: 16px;
+            color: rgba(247, 242, 235, 0.8);
+            max-width: 520px;
+            margin: 0 auto 28px;
+          "
+          data-i18n="cta_subtitle"
+        >
+          No account required. Your identity is never recorded. Reporting takes
+          less than 2 minutes.
+        </p>
+        <a href="report.html" class="btn btn-orange btn-lg" data-i18n="cta_btn"
+          >📣 Submit Anonymous Report</a
+        >
+      </div>
+    </section>
+
+    <!-- ============================================================
+     FOOTER
+     Appears at the bottom of every page
+     ============================================================ -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <!-- Column 1: About -->
+        <div class="footer-col">
+          <h4>🌿 FGM Awareness System</h4>
+          <p data-i18n="footer_brand_desc">
+            A safe, confidential platform for reporting FGM cases and accessing
+            educational resources in Mandera East Sub-County, Kenya.
+          </p>
+          <br />
+          <p>
+            <span data-i18n="footer_emergency">Emergency Helpline:</span>
+            <span class="helpline-pill">116</span>
+          </p>
+        </div>
+
+        <!-- Column 2: Quick links -->
+        <div class="footer-col">
+          <h4 data-i18n="footer_links">Quick Links</h4>
+          <ul>
+            <li><a href="home.html" data-i18n="nav_home">Home</a></li>
+            <li>
+              <a href="learn.html" data-i18n="nav_learn">Learn About FGM</a>
+            </li>
+            <li>
+              <a href="report.html"
+                ><span data-i18n="nav_report">Report Case</span></a
+              >
+            </li>
+            <li>
+              <a href="awareness.html" data-i18n="nav_resources">Resources</a>
+            </li>
+            <li>
+              <a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a>
+            </li>
+            <li><a href="login.html" data-i18n="nav_login">Login</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: External resources -->
+        <div class="footer-col">
+          <h4 data-i18n="footer_resources">Key Resources</h4>
+          <ul>
+            <li>
+              <a href="https://www.antifgmboard.go.ke" target="_blank"
+                >Kenya Anti-FGM Board</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.unicef.org/protection/female-genital-mutilation"
+                target="_blank"
+                >UNICEF on FGM</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.who.int/news-room/fact-sheets/detail/female-genital-mutilation"
+                target="_blank"
+                >WHO Fact Sheet</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Emergency contacts -->
+        <div class="footer-col">
+          <h4 data-i18n="footer_contact">Emergency Contacts</h4>
+          <p>
+            <span data-i18n="footer_helpline">National Helpline</span>:
+            <strong>116</strong><br />
+            <span data-i18n="footer_gender">Gender Violence</span>:
+            <strong>1195</strong><br />
+            <span data-i18n="footer_police">Police Emergency</span>:
+            <strong>999</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="footer-bottom">
+        <span
+          >© 2025
+          <span data-i18n="footer_copy"
+            >FGM Awareness & Reporting System, Mandera East Sub-County</span
+          ></span
+        >
+        <span data-i18n="footer_kemu">KeMU TVET Institute</span>
+      </div>
+    </footer>
+
+    <!-- ============================================================
+     JAVASCRIPT: Embedded in this HTML file
+     (CSS is in css/style.css, translations in js/lang.js)
+     ============================================================ -->
+
+    <!-- Load our language/translation file first -->
+    <script src="js/lang.js"></script>
+    <script src="js/session.js"></script>
+
+    <script>
+      /* ── Hamburger menu toggle ──────────────────────────────── */
+      document
+        .getElementById("hamburger")
+        .addEventListener("click", function () {
+          /* Toggle the "open" class which shows/hides the nav links */
+          document.getElementById("navLinks").classList.toggle("open");
+        });
+
+      /* Close menu if user clicks outside it */
+      document.addEventListener("click", function (e) {
+        const nav = document.getElementById("navLinks");
+        const ham = document.getElementById("hamburger");
+        if (!nav.contains(e.target) && !ham.contains(e.target)) {
+          nav.classList.remove("open");
+        }
+      });
+
+      /* ── Load live statistics from the API ─────────────────── */
+      /* This fetches numbers from the backend server */
+      async function loadStats() {
+        try {
+          /* Fetch stats from the backend API */
+          const response = await fetch("/api/stats");
+          const data = await response.json();
+
+          /* Update the numbers on the page */
+          if (data.counts) {
+            document.getElementById("statTotal").textContent =
+              data.counts.total || "0";
+            document.getElementById("statPending").textContent =
+              data.counts.pending || "0";
+            document.getElementById("statResolved").textContent =
+              data.counts.resolved || "0";
+          }
+        } catch (error) {
+          /* If the server is not running, show dashes */
+          console.log("Stats not available. Connect the backend server.");
+        }
+      }
+
+      /* ── Load awareness articles preview ───────────────────── */
+      /* Category styles mapping */
+      const catStyles = {
+        "Health Risks": { cls: "cat-health", icon: "🏥" },
+        "Legal Framework": { cls: "cat-legal", icon: "⚖️" },
+        "Community Support": { cls: "cat-support", icon: "🤝" },
+        Statistics: { cls: "cat-stats", icon: "📊" },
+        FAQs: { cls: "cat-faqs", icon: "❓" },
+      };
+
+      async function loadAwarenessPreview() {
+        const container = document.getElementById("previewArticles");
+
+        try {
+          const response = await fetch("/api/awareness");
+          const articles = await response.json();
+
+          /* Show only the first 3 articles */
+          const first3 = articles.slice(0, 3);
+
+          if (first3.length === 0) {
+            container.innerHTML =
+              '<p style="color:var(--text-muted)">No articles available yet.</p>';
+            return;
+          }
+
+          /* Build HTML for each article card */
+          container.innerHTML = first3
+            .map(function (article) {
+              const style = catStyles[article.Category] || {
+                cls: "",
+                icon: "📄",
+              };
+              /* Truncate body text to 140 characters */
+              const preview =
+                article.Body.length > 140
+                  ? article.Body.substring(0, 140) + "…"
+                  : article.Body;
+
+              return `
+          <div class="article-card">
+            <div class="article-cat ${style.cls}">${style.icon} ${article.Category}</div>
+            <div class="article-body">
+              <h3>${article.Title}</h3>
+              <p>${preview}</p>
+              <div class="article-date">
+                <span data-i18n="published_on">Published</span>
+                ${new Date(article.CreatedAt).toLocaleDateString("en-KE", { day: "2-digit", month: "short", year: "numeric" })}
+              </div>
+            </div>
+          </div>
+        `;
+            })
+            .join("");
+
+          /* Re-apply translations to any new data-i18n elements */
+          applyTranslations();
+        } catch (error) {
+          container.innerHTML =
+            '<p style="color:var(--text-muted)">Connect the backend to load articles.</p>';
+        }
+      }
+
+      /* ── Run when page is ready ─────────────────────────────── */
+      document.addEventListener("DOMContentLoaded", function () {
+        loadStats();
+        loadAwarenessPreview();
+        /* applyTranslations() is called automatically by lang.js */
+      });
+    </script>
+  </body>
+</html>

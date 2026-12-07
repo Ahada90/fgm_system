@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="learn_document_title">Learn About FGM | FGM Awareness System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Reading progress bar (thin line at top that grows as you scroll) -->
+    <div class="read-progress" id="readProgress"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+      <div class="nav-inner">
+        <a href="home.html" class="nav-brand">
+          <div class="emblem">🌿</div>
+          <div>
+            <span class="brand-name" data-i18n="footer_system_name">FGM Awareness System</span
+            ><span class="brand-sub" data-i18n="brand_location">Mandera East Sub-County, Kenya</span>
+          </div>
+        </a>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="nav-links" id="navLinks">
+          <a href="home.html" data-i18n="nav_home">Home</a>
+          <a href="learn.html" class="active" data-i18n="nav_learn"
+            >Learn About FGM</a
+          >
+          <a href="awareness.html" data-i18n="nav_resources">Resources</a>
+          <a href="report.html" class="nav-report" data-i18n="nav_report"
+            >Report Case</a
+          >
+          <a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a>
+          <a href="login.html" data-i18n="nav_login">Login</a>
+          <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">
+            Soomaali 🇸🇴
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <div class="page-header">
+      <div class="header-inner">
+        <h1 data-i18n="learn_title">Understanding Female Genital Mutilation</h1>
+        <p data-i18n="learn_sub">
+          A complete, evidence-based guide covering what FGM is, its health
+          consequences, Kenya's laws, and how to help.
+        </p>
+      </div>
+    </div>
+
+    <!-- TWO-COLUMN LAYOUT: Table of Contents (left) + Content (right) -->
+    <div class="learn-layout" style="padding: 0 24px">
+      <!-- ── LEFT: Sticky Table of Contents ── -->
+      <aside class="learn-toc">
+        <div class="toc-title" data-i18n="toc_title">On This Page</div>
+        <div class="toc-links" id="tocLinks">
+          <a href="#what-is-fgm" data-i18n="s1_h">What is FGM?</a>
+          <a href="#types" data-i18n="s2_h">The Four Types</a>
+          <a href="#short-term" data-i18n="s3_h">Short-Term Effects</a>
+          <a href="#long-term" data-i18n="s4_h">Long-Term Effects</a>
+          <a href="#kenya-law" data-i18n="s5_h">Kenya's Laws</a>
+          <a href="#global" data-i18n="s6_h">Global Context</a>
+          <a href="#myths" data-i18n="s7_h">Myths vs Facts</a>
+          <a href="#our-message" data-i18n="s8_h">Our Message</a>
+          <a href="#how-to-help" data-i18n="s9_h">How to Help</a>
+          <a href="#faq" data-i18n="s10_h">FAQs</a>
+        </div>
+      </aside>
+
+      <!-- ── RIGHT: Main Content ── -->
+      <main class="learn-content">
+        <!-- ==================================================
+         SECTION 1: What is FGM?
+         ================================================== -->
+        <section class="learn-section" id="what-is-fgm">
+          <h2 data-i18n="s1_h">What is Female Genital Mutilation?</h2>
+
+          <p class="intro-text" data-i18n="learn_definition">
+            Female Genital Mutilation (FGM) refers to all procedures involving
+            the partial or total removal of, or injury to, the external female
+            genitalia for non-medical reasons.
+          </p>
+          <p data-i18n="learn_who_recognises">
+            The <strong>World Health Organization (WHO)</strong> recognises FGM
+            as a violation of the human rights of girls and women. It is carried
+            out in many communities, primarily driven by cultural tradition,
+            social pressure, and the belief that it is necessary for a girl's
+            marriageability.
+          </p>
+          <p data-i18n="learn_no_benefit">
+            <strong
+              >FGM has no health benefits and causes irreversible harm.</strong
+            >
+            No major religion requires or endorses it. In Mandera East, the most
+            common form is Type III (Infibulation) the most severe typically
+            performed on girls aged 8 to 14 during school holidays.
+          </p>
+
+          <!-- Quote block -->
+          <div class="pull-quote">
+            <blockquote data-i18n="learn_who_quote">
+              "FGM has no health benefits, and it harms girls and women in many
+              ways. It involves removing and damaging healthy and normal female
+              genital tissue."
+            </blockquote>
+            <cite data-i18n="learn_who_cite">World Health Organization (WHO), 2023</cite>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ==================================================
+         SECTION 2: Types of FGM
+         ================================================== -->
+        <section class="learn-section" id="types">
+          <h2 data-i18n="s2_h">The Four Types of FGM</h2>
+
+          <p data-i18n="learn_types_intro">
+            The WHO classifies FGM into four types.
+            <strong>All types cause harm</strong>; there is no "mild" or "safe"
+            form. In Mandera East, <strong>Type III (Infibulation)</strong> is
+            the most prevalent and most dangerous.
+          </p>
+          <p class="type-diagram-note" data-i18n="learn_diagram_note">
+            The illustrations are simplified visual guides, not anatomical
+            drawings. Each type is explained below.
+          </p>
+
+          <!-- Four educational cards, each paired with a simplified visual guide -->
+          <div class="types-grid">
+            <div class="type-card type-1" data-roman="I">
+              <div class="type-illustration" aria-hidden="true">
+                <svg viewBox="0 0 180 100">
+                  <path class="diagram-outline" d="M43 50c13-23 27-34 47-34s34 11 47 34c-13 23-27 34-47 34S56 73 43 50Z" />
+                  <path class="diagram-inner" d="M66 50c7-12 15-18 24-18s17 6 24 18c-7 12-15 18-24 18s-17-6-24-18Z" />
+                  <circle class="diagram-mark" cx="90" cy="50" r="6" />
+                </svg>
+              </div>
+              <h4 data-i18n="type1_title">Type I: Clitoridectomy</h4>
+              <p data-i18n="type1_desc">
+                Partial or total removal of the clitoris and, in rare cases,
+                only the prepuce (the fold of skin surrounding the clitoris).
+              </p>
+              <p style="margin-top: 8px">
+                <span
+                  style="
+                    background: #fdf5e0;
+                    color: #7a5e18;
+                    padding: 3px 10px;
+                    border-radius: 50px;
+                    font-size: 11px;
+                    font-weight: 700;
+                  "
+                  data-i18n="type1_severity">Severe harm</span
+                >
+              </p>
+            </div>
+
+            <div class="type-card type-2" data-roman="II">
+              <div class="type-illustration" aria-hidden="true">
+                <svg viewBox="0 0 180 100">
+                  <path class="diagram-outline" d="M43 50c13-23 27-34 47-34s34 11 47 34c-13 23-27 34-47 34S56 73 43 50Z" />
+                  <path class="diagram-inner" d="M66 50c7-12 15-18 24-18s17 6 24 18c-7 12-15 18-24 18s-17-6-24-18Z" />
+                  <path class="diagram-mark" d="M82 42v16m16-16v16" />
+                </svg>
+              </div>
+              <h4 data-i18n="type2_title">Type II: Excision</h4>
+              <p data-i18n="type2_desc">
+                Partial or total removal of the clitoris and the labia minora,
+                with or without excision of the labia majora. Most common across
+                Africa.
+              </p>
+              <p style="margin-top: 8px">
+                <span
+                  style="
+                    background: #fde8e8;
+                    color: #7a2020;
+                    padding: 3px 10px;
+                    border-radius: 50px;
+                    font-size: 11px;
+                    font-weight: 700;
+                  "
+                  data-i18n="type2_severity">Very severe harm</span
+                >
+              </p>
+            </div>
+
+            <div class="type-card type-3" data-roman="III">
+              <div class="type-illustration" aria-hidden="true">
+                <svg viewBox="0 0 180 100">
+                  <path class="diagram-outline" d="M43 50c13-23 27-34 47-34s34 11 47 34c-13 23-27 34-47 34S56 73 43 50Z" />
+                  <path class="diagram-inner" d="M66 50c7-12 15-18 24-18s17 6 24 18c-7 12-15 18-24 18s-17-6-24-18Z" />
+                  <path class="diagram-mark" d="M78 32c-2 12-2 24 0 36m24-36c2 12 2 24 0 36M81 50h18" />
+                </svg>
+              </div>
+              <h4 data-i18n="type3_title">Type III: Infibulation ⚠️</h4>
+              <p data-i18n="type3_desc">
+                Narrowing of the vaginal opening by cutting and repositioning
+                the labia. A small opening is left for urine and menstrual
+                blood.
+                <strong
+                  >Most common in Mandera East. highest risk of death.</strong
+                >
+              </p>
+              <p style="margin-top: 8px">
+                <span
+                  style="
+                    background: #f8e8e0;
+                    color: #7a3018;
+                    padding: 3px 10px;
+                    border-radius: 50px;
+                    font-size: 11px;
+                    font-weight: 700;
+                  "
+                  data-i18n="type3_severity">Most severe</span
+                >
+              </p>
+            </div>
+
+            <div class="type-card type-4" data-roman="IV">
+              <div class="type-illustration" aria-hidden="true">
+                <svg viewBox="0 0 180 100">
+                  <path class="diagram-outline" d="M43 50c13-23 27-34 47-34s34 11 47 34c-13 23-27 34-47 34S56 73 43 50Z" />
+                  <path class="diagram-inner" d="M66 50c7-12 15-18 24-18s17 6 24 18c-7 12-15 18-24 18s-17-6-24-18Z" />
+                  <circle class="diagram-mark" cx="75" cy="48" r="4" />
+                  <circle class="diagram-mark" cx="90" cy="58" r="4" />
+                  <circle class="diagram-mark" cx="105" cy="44" r="4" />
+                </svg>
+              </div>
+              <h4 data-i18n="type4_title">Type IV: Other</h4>
+              <p data-i18n="type4_desc">
+                All other harmful procedures including pricking, piercing,
+                incising, scraping, or cauterising the genital area. Any
+                deliberate injury for non-medical reasons is classified as FGM.
+              </p>
+              <p style="margin-top: 8px">
+                <span
+                  style="
+                    background: #e8f2ec;
+                    color: #2a5438;
+                    padding: 3px 10px;
+                    border-radius: 50px;
+                    font-size: 11px;
+                    font-weight: 700;
+                  "
+                  data-i18n="type4_severity">Severe harm</span
+                >
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ==================================================
+         SECTION 3 & 4: Effects (Short-term + Long-term)
+         ================================================== -->
+        <section class="learn-section" id="short-term">
+          <h2 data-i18n="learn_effects_title">Short-Term &amp; Long-Term Effects</h2>
+
+          <p data-i18n="learn_effects_intro">
+            FGM causes immediate and lifelong damage.
+            <strong>There is no safe type and no safe age.</strong> Below are
+            the documented consequences of all forms of FGM.
+          </p>
+
+          <!-- Two effects boxes side by side -->
+          <div class="effects-grid">
+            <!-- Short-term effects -->
+            <div class="effect-box short" id="short-term-box">
+              <h3 data-i18n="learn_short_effects_title">⚡ Short-Term Effects</h3>
+              <ul class="effect-list">
+                <li data-i18n="effect_pain">
+                  <strong>Severe pain</strong>
+                  <span>Performed without anaesthesia, often using unsterilised tools.</span>
+                </li>
+                <li data-i18n="effect_bleeding">
+                  <strong>Excessive bleeding</strong>
+                  <span>Haemorrhage can lead to death.</span>
+                </li>
+                <li data-i18n="effect_shock">
+                  <strong>Shock</strong>
+                  <span>Caused by blood loss, pain and trauma.</span>
+                </li>
+                <li data-i18n="effect_infection">
+                  <strong>Infection</strong>
+                  <span>Bacterial and tetanus infections from unclean tools.</span>
+                </li>
+                <li data-i18n="effect_swelling">
+                  <strong>Swelling and bruising</strong>
+                  <span>Signs of severe tissue damage.</span>
+                </li>
+                <li data-i18n="effect_urine">
+                  <strong>Urine retention</strong>
+                  <span>Swelling may make urination difficult or impossible.</span>
+                </li>
+                <li data-i18n="effect_fever">
+                  <strong>Fever and sepsis</strong>
+                  <span>Sepsis is life-threatening blood poisoning.</span>
+                </li>
+                <li data-i18n="effect_death">
+                  <strong>Death</strong>
+                  <span>May result from uncontrolled bleeding or severe infection.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Long-term effects -->
+            <div class="effect-box long" id="long-term">
+              <h3 data-i18n="learn_long_effects_title">🩺 Long-Term Effects</h3>
+              <ul class="effect-list">
+                <li data-i18n="effect_chronic_pain">
+                  <strong>Chronic pain</strong>
+                  <span>Persistent pain in the genital area.</span>
+                </li>
+                <li data-i18n="effect_urinary_infections">
+                  <strong>Urinary infections</strong>
+                  <span>Recurring infections can damage the urinary tract.</span>
+                </li>
+                <li data-i18n="effect_cysts">
+                  <strong>Cysts and abscesses</strong>
+                  <span>Scar tissue may form cysts or abscesses.</span>
+                </li>
+                <li data-i18n="effect_menstruation">
+                  <strong>Painful menstruation</strong>
+                  <span>Menstrual flow may be blocked or obstructed.</span>
+                </li>
+                <li data-i18n="effect_sexual_pain">
+                  <strong>Sexual pain</strong>
+                  <span>Intercourse may be extremely painful or impossible.</span>
+                </li>
+                <li data-i18n="effect_infertility">
+                  <strong>Infertility</strong>
+                  <span>May result from infections and scarring.</span>
+                </li>
+                <li data-i18n="effect_childbirth">
+                  <strong>Childbirth complications</strong>
+                  <span>Obstructed labour can put the mother at risk.</span>
+                </li>
+                <li data-i18n="effect_baby_risk">
+                  <strong>Risks to the baby</strong>
+                  <span>Higher risk of newborn death during delivery.</span>
+                </li>
+                <li data-i18n="effect_ptsd">
+                  <strong>PTSD and depression</strong>
+                  <span>Psychological trauma can have lasting effects.</span>
+                </li>
+                <li data-i18n="effect_withdrawal">
+                  <strong>Social withdrawal</strong>
+                  <span>Shame and fear can affect confidence and relationships.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Key statistics -->
+          <div class="effect-stats">
+            <div class="effect-stat">
+              <div class="effect-stat-number">3×</div>
+              <div class="effect-stat-label" data-i18n="stat_birth_risk">
+                Higher risk of dying in childbirth with Type III FGM
+              </div>
+            </div>
+            <div class="effect-stat">
+              <div class="effect-stat-number">26%</div>
+              <div class="effect-stat-label" data-i18n="stat_maternal_risk">
+                Higher risk of maternal death in women with FGM
+              </div>
+            </div>
+            <div class="effect-stat">
+              <div class="effect-stat-number">200M+</div>
+              <div class="effect-stat-label" data-i18n="stat_global_total">
+                Girls and women living with FGM worldwide today
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ==================================================
+         SECTION 5: Kenya's Laws
+         ================================================== -->
+        <section class="learn-section" id="kenya-law">
+          <h2 data-i18n="s5_h">What Kenya's Laws Say About FGM</h2>
+
+          <p class="intro-text" data-i18n="learn_kenya_law_intro">
+            Kenya has some of Africa's strongest legal protections against FGM.
+            Cultural tradition is NOT a legal defence. Every person in Kenya is
+            protected by these laws.
+          </p>
+
+          <!-- Law timeline -->
+          <div class="law-timeline">
+            <div class="law-item">
+              <div class="law-dot green">1</div>
+              <div class="law-content">
+                <div class="law-year">1990</div>
+                <div class="law-title" data-i18n="law_1990_title">Ministry of Health Directive</div>
+                <div class="law-desc" data-i18n="law_1990_desc">
+                  Prohibited medical practitioners from performing FGM in health
+                  facilities. The directive was limited in scope and did not cover traditional
+                  practitioners.
+                </div>
+              </div>
+            </div>
+
+            <div class="law-item">
+              <div class="law-dot green">2</div>
+              <div class="law-content">
+                <div class="law-year">2001</div>
+                <div class="law-title" data-i18n="law_2001_title">Children's Act: Section 14</div>
+                <div class="law-desc" data-i18n="law_2001_desc">
+                  Prohibited harmful cultural practices on children, recognising
+                  a child's right to protection from physical harm. FGM on
+                  minors became illegal.
+                </div>
+              </div>
+            </div>
+
+            <div class="law-item">
+              <div class="law-dot gold">3</div>
+              <div class="law-content">
+                <div class="law-year">2010</div>
+                <div class="law-title" data-i18n="law_2010_title">
+                  Constitution of Kenya, 2010: Article 53
+                </div>
+                <div class="law-desc" data-i18n="law_2010_desc">
+                  Guaranteed every child protection from abuse, neglect, and
+                  harmful cultural practices. FGM prohibition gained
+                  constitutional status.
+                </div>
+              </div>
+            </div>
+
+            <div class="law-item">
+              <div class="law-dot red">4</div>
+              <div class="law-content">
+                <div class="law-year">2011</div>
+                <div class="law-title" data-i18n="law_2011_title">
+                  ⚖️ Prohibition of FGM Act No. 32 of 2011
+                </div>
+                <div class="law-desc" data-i18n="law_2011_desc">
+                  The landmark law that comprehensively criminalised FGM across
+                  Kenya. Defines offences, penalties, and provides for
+                  protection orders. This is the primary law that protects every
+                  girl in Kenya today.
+                </div>
+              </div>
+            </div>
+
+            <div class="law-item">
+              <div class="law-dot green">5</div>
+              <div class="law-content">
+                <div class="law-year">2019</div>
+                <div class="law-title" data-i18n="law_2019_title">
+                  National Action Plan on FGM (2019–2022)
+                </div>
+                <div class="law-desc" data-i18n="law_2019_desc">
+                  A coordinated government plan to accelerate efforts to end FGM
+                  through enforcement, community engagement, and education.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Penalty box -->
+          <div class="penalty-box">
+            <h3 data-i18n="law_penalties_title">⚖️ Penalties Under the Prohibition of FGM Act, 2011</h3>
+            <div class="penalty-row">
+              <div class="p-icon">✂️</div>
+              <div>
+                <h4 data-i18n="law_performing_title">Performing FGM</h4>
+                <p data-i18n="law_performing_desc">
+                  Up to KES 200,000 fine or up to 3 years imprisonment, or both
+                </p>
+              </div>
+            </div>
+            <div class="penalty-row">
+              <div class="p-icon">🤝</div>
+              <div>
+                <h4 data-i18n="law_assisting_title">Assisting or Facilitating FGM</h4>
+                <p data-i18n="law_assisting_desc">
+                  Same penalty: KES 200,000 fine or 3 years imprisonment, or
+                  both
+                </p>
+              </div>
+            </div>
+            <div class="penalty-row">
+              <div class="p-icon">👨‍👩‍👧</div>
+              <div>
+                <h4 data-i18n="law_parent_title">Parents or Guardians Who Consent</h4>
+                <p data-i18n="law_parent_desc">Criminal prosecution as an accessory to the crime</p>
+              </div>
+            </div>
+            <div class="penalty-row">
+              <div class="p-icon">💀</div>
+              <div>
+                <h4 data-i18n="law_death_title">If the Victim Dies as a Result</h4>
+                <p data-i18n="law_death_desc">Life imprisonment</p>
+              </div>
+            </div>
+            <div class="penalty-row">
+              <div class="p-icon">🏥</div>
+              <div>
+                <h4 data-i18n="law_medical_title">Medical Practitioners Who Perform FGM</h4>
+                <p data-i18n="law_medical_desc">
+                  Revocation of medical licence + criminal charges +
+                  imprisonment
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p data-i18n="law_note">
+            <strong>Note:</strong> Taking girls across the border to Somalia to
+            undergo FGM is also illegal under Kenyan law. Cultural beliefs or
+            religious claims are NOT a legal defence.
+          </p>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ==================================================
+         SECTION 6: Global Context
+         ================================================== -->
+        <section class="learn-section" id="global">
+          <h2 data-i18n="s6_h">FGM in Kenya and the World</h2>
+
+          <p data-i18n="learn_global_intro">
+            FGM is practised in <strong>30 countries</strong> across Africa, the
+            Middle East, and Asia, with diaspora communities globally. More than
+            <strong>200 million girls and women</strong> are living with the
+            effects of FGM today.
+          </p>
+          <p data-i18n="learn_global_kenya">
+            In <strong>Kenya</strong>, the national prevalence has declined from
+            38% (1998) to about 21% (2014). But this hides extreme regional
+            differences. <strong>Mandera County remains at 95.9%</strong>,
+            meaning almost every woman and girl in Mandera has been affected.
+            Without urgent action, the UN's 2030 goal to eliminate FGM will not
+            be met here.
+          </p>
+
+          <div class="pull-quote">
+            <blockquote data-i18n="learn_global_quote">
+              "If the current rate of progress is maintained, more than 68
+              million girls will still be cut between 2015 and 2030."
+            </blockquote>
+            <cite data-i18n="learn_global_cite">UNICEF, Female Genital Mutilation Report, 2020</cite>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ==================================================
+         SECTION 7: Myths vs Facts (FAQ Accordion)
+         ================================================== -->
+        <section class="learn-section" id="myths">
+          <h2 data-i18n="s7_h">Common Myths and the Truth</h2>
+
+          <p data-i18n="learn_myths_intro">
+            These myths are used to justify FGM. Understanding the truth is one
+            of the most powerful tools for ending the practice. Click each myth
+            to see the fact.
+          </p>
+
+          <!-- Accordion FAQ items -->
+          <div class="faq-list" id="mythsList">
+            <div class="faq-item">
+              <div class="faq-question">
+                <span
+                  data-i18n="myth1_question">❌ MYTH: FGM is required by Islam or other religions</span
+                >
+                <div class="faq-arrow">▾</div>
+              </div>
+              <div class="faq-answer">
+                <p data-i18n="myth1_answer">
+                  <strong>FACT:</strong> No major religion requires FGM. The
+                  Quran, Bible, and Torah do not mention it. Egypt's Al-Azhar
+                  University, the world's highest Islamic authority, has
+                  explicitly stated that FGM has no basis in Islam. It is a
+                  cultural practice, not a religious one.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span data-i18n="myth2_question">❌ MYTH: FGM keeps girls clean and hygienic</span>
+                <div class="faq-arrow">▾</div>
+              </div>
+              <div class="faq-answer">
+                <p data-i18n="myth2_answer">
+                  <strong>FACT:</strong> The opposite is true. The female
+                  genitalia are self cleaning. Removing healthy tissue creates
+                  wounds and scar tissue that are prone to chronic infection,
+                  cysts, and urinary problems. FGM dramatically increases
+                  infection risk.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span data-i18n="myth3_question">❌ MYTH: A girl cannot get married without FGM</span>
+                <div class="faq-arrow">▾</div>
+              </div>
+              <div class="faq-answer">
+                <p data-i18n="myth3_answer">
+                  <strong>FACT:</strong> Marriage and FGM are not legally or
+                  medically linked. This is a social belief, and one that is
+                  changing. Many men in Kenya, including in Mandera, have
+                  publicly stated they do not require FGM for marriage.
+                  Community leaders and young men can and do speak out against
+                  this requirement.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span data-i18n="myth4_question">❌ MYTH: Type I is acceptable because it is "mild"</span>
+                <div class="faq-arrow">▾</div>
+              </div>
+              <div class="faq-answer">
+                <p data-i18n="myth4_answer">
+                  <strong>FACT:</strong> There is no safe or acceptable form of
+                  FGM. All types cause physical and psychological harm. The WHO,
+                  UN, and Kenyan law classify all forms of FGM as human rights
+                  violations regardless of severity. A "milder" form is not
+                  accepted by any medical or human rights body.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span data-i18n="myth5_question">❌ MYTH: FGM makes women more fertile</span>
+                <div class="faq-arrow">▾</div>
+              </div>
+              <div class="faq-answer">
+                <p data-i18n="myth5_answer">
+                  <strong>FACT:</strong> FGM often causes infertility through
+                  infections, scarring, and childbirth complications. Women with
+                  FGM have significantly higher rates of reproductive problems
+                  and difficulty conceiving. FGM reduces fertility; it does not
+                  improve it.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span
+                  data-i18n="myth6_question">❌ MYTH: Girls recover quickly and are not affected
+                  long-term</span
+                >
+                <div class="faq-arrow">▾</div>
+              </div>
+              <div class="faq-answer">
+                <p data-i18n="myth6_answer">
+                  <strong>FACT:</strong> Research consistently shows girls
+                  suffer lasting psychological trauma even when physical wounds
+                  heal. PTSD, depression, and anxiety are documented in
+                  survivors. Many live with chronic pain for decades. The
+                  psychological wound can take a lifetime to heal, and may never
+                  fully heal.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ==================================================
+         SECTION 8: Our Message
+         ================================================== -->
+        <section class="learn-section" id="our-message">
+          <div class="message-box">
+            <h2 data-i18n="s8_h">Every Girl Deserves to Be Whole</h2>
+            <p data-i18n="learn_message_intro">
+              We believe that every girl born in Mandera East, Kenya, or anywhere
+              in the world has an unbreakable right to her own body, her health,
+              and her future. FGM is not culture. It is not tradition. It is not
+              faith. It is harm. And harm can be stopped.
+            </p>
+
+            <!-- Three pillars -->
+            <div class="pillars">
+              <div class="pillar-card">
+                <div class="p-ico">🛡️</div>
+                <h4 data-i18n="pillar_protection_title">Protection</h4>
+                <p data-i18n="pillar_protection_desc">
+                  No girl should face FGM. We are committed to ensuring every
+                  girl in Mandera East grows up protected by law, by her
+                  community, and by the people around her.
+                </p>
+              </div>
+              <div class="pillar-card">
+                <div class="p-ico">📚</div>
+                <h4 data-i18n="pillar_education_title">Education</h4>
+                <p data-i18n="pillar_education_desc">
+                  Knowledge breaks cycles of harm. We work to ensure communities
+                  have accurate, evidence-based information to make free and
+                  informed choices for their daughters.
+                </p>
+              </div>
+              <div class="pillar-card">
+                <div class="p-ico">💪</div>
+                <h4 data-i18n="pillar_empowerment_title">Empowerment</h4>
+                <p data-i18n="pillar_empowerment_desc">
+                  Girls who know their rights are harder to harm. We amplify the
+                  voices of women and girls who are speaking out, refusing, and
+                  building a new future.
+                </p>
+              </div>
+            </div>
+
+            <p data-i18n="learn_message_to_girls">
+              <strong>To the girls of Mandera East:</strong> You are not alone.
+              What was done or may be done to you is not your fault. You have
+              rights. You have value. You deserve a life without pain.
+            </p>
+            <p data-i18n="learn_message_to_community">
+              <strong>To communities:</strong> Change is possible. Hundreds of
+              communities across Africa have abandoned FGM while keeping their
+              cultural identity. A girl's worth is not measured by a cut.
+            </p>
+
+            <div
+              style="
+                display: flex;
+                gap: 14px;
+                justify-content: center;
+                flex-wrap: wrap;
+                margin-top: 8px;
+              "
+            >
+              <a href="report.html" class="btn btn-orange" data-i18n="hero_btn_report">📣 Report a Case</a>
+              <a href="awareness.html" class="btn btn-white-outline" data-i18n="learn_more_resources"
+                >📚 More Resources</a
+              >
+            </div>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ==================================================
+         SECTION 9: How to Help
+         ================================================== -->
+        <section class="learn-section" id="how-to-help">
+          <h2 data-i18n="s9_h">How You Can Help End FGM</h2>
+
+          <p data-i18n="learn_action_intro">
+            Ending FGM requires action from everyone. Here is what you can do
+            today:
+          </p>
+
+          <!-- Help cards grid -->
+          <div class="card-grid">
+            <div class="card">
+              <div class="card-icon icon-orange">📣</div>
+              <h3 data-i18n="help_report_title">Report Anonymously</h3>
+              <p data-i18n="help_report_desc">
+                If you know of a girl at risk, use our secure system to report
+                immediately. No account or name needed. Your report can save a
+                life.
+              </p>
+              <a href="report.html" class="card-link" data-i18n="help_report_link">Submit a Report →</a>
+            </div>
+
+            <div class="card">
+              <div class="card-icon icon-green">💬</div>
+              <h3 data-i18n="help_talk_title">Talk About It</h3>
+              <p data-i18n="help_talk_desc">
+                Silence protects FGM. Have honest conversations with family and
+                community leaders. Challenge myths when you hear them.
+              </p>
+            </div>
+
+            <div class="card card-with-image">
+              <div class="card-icon icon-sand">📖</div>
+              <h3 data-i18n="help_learn_title">Keep Learning</h3>
+              <figure class="support-card-figure">
+                <img
+                  class="learning-card-image"
+                  src="images/learn-about-fgm.png"
+                  alt="Educational illustration of crossed pencils with the words “Why learn about FGM?”"
+                  data-i18n-alt="help_learn_image_alt"
+                  loading="lazy"
+                />
+                <figcaption data-i18n="help_learn_image_caption">
+                  Learning helps communities protect girls and make informed choices.
+                </figcaption>
+              </figure>
+              <p data-i18n="help_learn_desc">
+                Read and share evidence-based information. Use this page and our
+                resources as starting points for conversations.
+              </p>
+              <a href="awareness.html" class="card-link" data-i18n="help_resources_link">Browse Resources →</a>
+            </div>
+
+            <div class="card card-with-image">
+              <div class="card-icon icon-gold">🏥</div>
+              <h3 data-i18n="help_survivors_title">Support Survivors</h3>
+              <figure class="support-card-figure">
+                <img
+                  class="support-card-image"
+                  src="images/community-support.png"
+                  alt="Community members offering support to a woman seated in the center."
+                  data-i18n-alt="help_survivors_image_alt"
+                  loading="lazy"
+                />
+                <figcaption data-i18n="help_survivors_image_caption">
+                  Listening, care and support make a difference.
+                </figcaption>
+              </figure>
+              <p data-i18n="help_survivors_desc">
+                Women and girls living with FGM need compassion. Support them in
+                accessing health services and counselling without stigma.
+              </p>
+              <a href="awareness.html" class="card-link" data-i18n="help_resources_link">Browse Resources →</a>
+            </div>
+
+            <div class="card">
+              <div class="card-icon icon-green">👨‍👩‍👧</div>
+              <h3 data-i18n="help_parents_title">Parents: Protect Your Daughter</h3>
+              <p data-i18n="help_parents_desc">
+                You have the legal right and moral duty to refuse FGM for your
+                daughter. Contact local NGOs for support if you face pressure.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-icon icon-red">📞</div>
+              <h3 data-i18n="help_emergency_title">Contact Emergency Services</h3>
+              <p data-i18n="help_emergency_desc">
+                If a girl is in immediate danger, call
+                <strong>116</strong> (free, 24/7) or <strong>999</strong> right
+                now. Do not wait.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ==================================================
+         SECTION 10: FAQs
+         ================================================== -->
+        <section class="learn-section" id="faq">
+          <h2 data-i18n="s10_h">Frequently Asked Questions</h2>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <div class="faq-question">
+                <span
+                  data-i18n="faq1_question">What should I do if I witnessed FGM being performed?</span
+                >
+                <div class="faq-arrow">▾</div>
+              </div>
+              <div class="faq-answer">
+                <p data-i18n="faq1_answer">
+                  Report it using our anonymous system immediately. You can also
+                  call 116 (free helpline) or go to the nearest police station.
+                  You are legally protected from retaliation for reporting FGM
+                  in good faith.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span data-i18n="faq2_question">Can FGM be medically reversed or treated?</span>
+                <div class="faq-arrow">▾</div>
+              </div>
+              <div class="faq-answer">
+                <p data-i18n="faq2_answer">
+                  For women with Type III FGM (Infibulation), a medical
+                  procedure called <strong>deinfibulation</strong> can open the
+                  scar tissue, relieving pain and improving health.
+                  Psychological counselling is also available. While original
+                  tissue cannot be fully restored, treatment can greatly improve
+                  quality of life.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span data-i18n="faq3_question">Will I be arrested if I report FGM?</span>
+                <div class="faq-arrow">▾</div>
+              </div>
+              <div class="faq-answer">
+                <p data-i18n="faq3_answer">
+                  No. Reporting FGM is protected by the Prohibition of FGM Act,
+                  2011. You can also report completely anonymously using this
+                  system. No name or account is needed. Retaliation against someone who
+                  reports FGM in good faith is itself a criminal offence.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span
+                  data-i18n="faq4_question">What help is available for affected girls in Mandera?</span
+                >
+                <div class="faq-arrow">▾</div>
+              </div>
+              <div class="faq-answer">
+                <p data-i18n="faq4_answer">
+                  Support is available through: county health facilities
+                  (reproductive health services), local NGOs (counselling and
+                  legal aid), the national gender violence helpline (1195), the
+                  Kenya Anti-FGM Board, and this reporting system.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span
+                  data-i18n="faq5_question">Can communities abandon FGM without losing their
+                  culture?</span
+                >
+                <div class="faq-arrow">▾</div>
+              </div>
+              <div class="faq-answer">
+                <p data-i18n="faq5_answer">
+                  Yes, many already have. Hundreds of communities across
+                  Africa have abandoned FGM while keeping their cultural
+                  identity, celebrations, and rites of passage. Alternative
+                  ceremonies replace the cutting without the harm. Culture is
+                  living and evolving. Communities choose what to keep and what
+                  to leave behind.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Emergency CTA box at the bottom -->
+        <div class="emergency-box">
+          <h2 data-i18n="emerg_title">Need Immediate Help?</h2>
+          <p data-i18n="emerg_text">
+            If a girl is in immediate danger, do not wait. Contact emergency
+            services now.
+          </p>
+          <div class="hotlines">
+            <div class="hotline-card">
+              <div class="h-label" data-i18n="emerg_helpline">
+                National Helpline
+              </div>
+              <div class="h-num">116</div>
+              <div class="h-sub" data-i18n="emerg_free">Free · 24/7</div>
+            </div>
+            <div class="hotline-card">
+              <div class="h-label" data-i18n="emerg_gender">
+                Gender Violence
+              </div>
+              <div class="h-num">1195</div>
+              <div class="h-sub" data-i18n="emerg_free">Free · 24/7</div>
+            </div>
+            <div class="hotline-card">
+              <div class="h-label" data-i18n="emerg_police">
+                Police Emergency
+              </div>
+              <div class="h-num">999</div>
+              <div class="h-sub" data-i18n="emerg_emergency">Emergency</div>
+            </div>
+          </div>
+          <div style="margin-top: 20px">
+            <a href="report.html" class="btn btn-orange" data-i18n="report_submit_anonymous"
+              >📣 Submit Anonymous Report</a
+            >
+          </div>
+        </div>
+      </main>
+      <!-- end learn-content -->
+    </div>
+    <!-- end learn-layout -->
+
+    <!-- Back to top button -->
+    <button
+      class="back-top"
+      id="backTop"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    >
+      ↑
+    </button>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="margin-top: 80px">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 data-i18n="footer_system_name">🌿 FGM Awareness System</h4>
+          <p data-i18n="footer_brand_desc">
+            Dedicated to protecting the girls of Mandera East through education
+            and action.
+          </p>
+          <br />
+          <p><span data-i18n="footer_emergency_label">Emergency</span>: <span class="helpline-pill">116</span></p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_links">Quick Links</h4>
+          <ul>
+            <li><a href="home.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="learn.html" data-i18n="nav_learn">Learn About FGM</a></li>
+            <li><a href="report.html" data-i18n="nav_report_anonymous">📣 Report Anonymously</a></li>
+            <li><a href="awareness.html" data-i18n="nav_resources">Resources</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_resources">References</h4>
+          <ul>
+            <li>
+              <a
+                href="https://www.who.int/news-room/fact-sheets/detail/female-genital-mutilation"
+                target="_blank"
+                data-i18n="ref_who">WHO: FGM Fact Sheet</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.unicef.org/protection/female-genital-mutilation"
+                target="_blank"
+                data-i18n="ref_unicef">UNICEF on FGM</a
+              >
+            </li>
+            <li>
+              <a href="https://www.antifgmboard.go.ke" target="_blank"
+                data-i18n="ref_board">Kenya Anti-FGM Board</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_contact">Emergency Contacts</h4>
+          <p>
+            116: <span data-i18n="emerg_helpline">National Helpline</span>
+            (<span data-i18n="emerg_free">Free · 24/7</span>)<br />
+            1195: <span data-i18n="emerg_gender">Gender Violence</span><br />
+            999: <span data-i18n="emerg_police">Police Emergency</span>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span
+          >© 2025
+          <span data-i18n="footer_copy"
+            >FGM Awareness & Reporting System, Mandera East</span
+          ></span
+        >
+        <span data-i18n="footer_kemu">KeMU TVET Institute</span>
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT (embedded in this file) -->
+    <script src="js/lang.js"></script>
+    <script src="js/session.js"></script>
+
+    <script>
+      /* ── Hamburger menu ────────────────────────────────────── */
+      document
+        .getElementById("hamburger")
+        .addEventListener("click", function () {
+          document.getElementById("navLinks").classList.toggle("open");
+        });
+
+      /* ── Reading progress bar ──────────────────────────────── */
+      /* This fills the thin bar at the top as you scroll down */
+      window.addEventListener("scroll", function () {
+        const scrolled = window.scrollY;
+        const total =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const pct = (scrolled / total) * 100;
+
+        /* Update the progress bar width */
+        document.getElementById("readProgress").style.width = pct + "%";
+
+        /* Show/hide the back-to-top button */
+        const backBtn = document.getElementById("backTop");
+        if (scrolled > 400) {
+          backBtn.classList.add("show");
+        } else {
+          backBtn.classList.remove("show");
+        }
+      });
+
+      /* ── FAQ/Myth accordion ────────────────────────────────── */
+      /* When a question is clicked, toggle the answer open/closed */
+      document.querySelectorAll(".faq-question").forEach(function (question) {
+        question.addEventListener("click", function () {
+          const item = question.closest(".faq-item");
+          const wasOpen = item.classList.contains("open");
+
+          /* Close all open items first */
+          document.querySelectorAll(".faq-item").forEach(function (i) {
+            i.classList.remove("open");
+          });
+
+          /* If the clicked item was NOT open, open it */
+          if (!wasOpen) {
+            item.classList.add("open");
+          }
+        });
+      });
+
+      /* ── Table of Contents: highlight active section ───────── */
+      /* As you scroll, the TOC link for the visible section gets highlighted */
+      const sections = document.querySelectorAll(".learn-section[id]");
+      const tocLinks = document.querySelectorAll(".toc-links a");
+
+      /* IntersectionObserver watches which section is in view */
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute("id");
+              /* Remove active from all TOC links */
+              tocLinks.forEach(function (link) {
+                link.classList.remove("toc-active");
+              });
+              /* Add active to the matching link */
+              const activeLink = document.querySelector(
+                '.toc-links a[href="#' + id + '"]',
+              );
+              if (activeLink) {
+                activeLink.classList.add("toc-active");
+              }
+            }
+          });
+        },
+        { rootMargin: "-20% 0px -70% 0px" },
+      );
+
+      sections.forEach(function (section) {
+        observer.observe(section);
+      });
+
+      /* ── Smooth scrolling for TOC links ────────────────────── */
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(link.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | FGM Awareness System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Full-page green background with centered login box -->
+    <div class="auth-page">
+      <div class="auth-box">
+        <!-- Logo at top -->
+        <div class="auth-logo">
+          <div class="a-icon">🌿</div>
+          <h2 data-i18n="login_title">FGM Awareness System</h2>
+          <p data-i18n="login_sub">Mandera East Sub-County, Kenya</p>
+        </div>
+
+        <!-- Language toggle (in login page too) -->
+        <div style="text-align: center; margin-bottom: 18px">
+          <button
+            class="lang-btn"
+            id="langBtn"
+            onclick="toggleLanguage()"
+            style="
+              background: var(--cream-dark);
+              color: var(--text-dark);
+              border-color: var(--cream-dark);
+            "
+          >
+            Soomaali 🇸🇴
+          </button>
+        </div>
+
+        <!-- Alert/error message area -->
+        <div id="alertBox"></div>
+
+        <!-- Tab switcher: Admin OR Community User -->
+        <div class="tab-row">
+          <button
+            class="active"
+            id="tabAdmin"
+            onclick="switchTab('admin')"
+            data-i18n="tab_admin"
+          >
+            ⚙️ Admin / Officer
+          </button>
+          <button id="tabUser" onclick="switchTab('user')" data-i18n="tab_user">
+            👤 Community User
+          </button>
+        </div>
+
+        <!-- ── ADMIN / OFFICER LOGIN FORM ── -->
+        <div id="adminPanel">
+          <form id="adminForm" novalidate>
+            <div class="form-group">
+              <label for="adminEmail" data-i18n="lbl_email"
+                >Email Address</label
+              >
+              <input
+                type="email"
+                id="adminEmail"
+                class="form-control"
+                placeholder="admin@fgmsystem.ke"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="adminPass" data-i18n="lbl_password">Password</label>
+              <input
+                type="password"
+                id="adminPass"
+                class="form-control"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+            <button
+              type="submit"
+              class="btn btn-green"
+              style="width: 100%; justify-content: center"
+              data-i18n="btn_admin_login"
+            >
+              🔐 Login as Admin / Officer
+            </button>
+          </form>
+          <!-- Default credentials hint for testing -->
+          <p
+            style="
+              text-align: center;
+              font-size: 12px;
+              color: var(--text-muted);
+              margin-top: 12px;
+            "
+            data-i18n="default_note"
+          >
+            Default: admin@fgmsystem.ke / password
+          </p>
+        </div>
+
+        <!-- ── COMMUNITY USER PANEL (Login or Register) ── -->
+        <div id="userPanel" style="display: none">
+          <!-- User login form -->
+          <div id="loginView">
+            <form id="userForm" novalidate>
+              <div class="form-group">
+                <label for="userName" data-i18n="lbl_username">Username</label>
+                <input
+                  type="text"
+                  id="userName"
+                  class="form-control"
+                  placeholder="Your username"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="userPass" data-i18n="lbl_password">Password</label>
+                <input
+                  type="password"
+                  id="userPass"
+                  class="form-control"
+                  placeholder="Enter your password"
+                  required
+                />
+              </div>
+              <button
+                type="submit"
+                class="btn btn-green"
+                style="width: 100%; justify-content: center"
+                data-i18n="btn_user_login"
+              >
+                🔐 Login
+              </button>
+            </form>
+            <p
+              style="
+                text-align: center;
+                font-size: 13px;
+                color: var(--text-muted);
+                margin-top: 12px;
+              "
+            >
+              <span data-i18n="no_account">No account?</span>
+              <a href="#" onclick="showRegister()" data-i18n="reg_link"
+                >Register here</a
+              >
+            </p>
+          </div>
+
+          <!-- User registration form (hidden by default) -->
+          <div id="registerView" style="display: none">
+            <form id="registerForm" novalidate>
+              <div class="form-group">
+                <label for="regUser" data-i18n="lbl_username">Username</label>
+                <input
+                  type="text"
+                  id="regUser"
+                  class="form-control"
+                  placeholder="Choose a username (not your real name)"
+                  required
+                />
+                <div class="field-hint">
+                  Letters, numbers, underscores only. Do NOT use your real name
+                  for privacy.
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="regPhone" data-i18n="lbl_phone"
+                  >Phone Number (optional)</label
+                >
+                <input
+                  type="tel"
+                  id="regPhone"
+                  class="form-control"
+                  placeholder="07XXXXXXXX"
+                />
+              </div>
+              <div class="form-group">
+                <label for="regPass" data-i18n="lbl_password">Password</label>
+                <input
+                  type="password"
+                  id="regPass"
+                  class="form-control"
+                  placeholder="Minimum 6 characters"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="regConfirm" data-i18n="lbl_confirm"
+                  >Confirm Password</label
+                >
+                <input
+                  type="password"
+                  id="regConfirm"
+                  class="form-control"
+                  placeholder="Repeat your password"
+                  required
+                />
+              </div>
+              <button
+                type="submit"
+                class="btn btn-green"
+                style="width: 100%; justify-content: center"
+                data-i18n="btn_create"
+              >
+                Create Account →
+              </button>
+            </form>
+            <p
+              style="
+                text-align: center;
+                font-size: 13px;
+                color: var(--text-muted);
+                margin-top: 12px;
+              "
+            >
+              <span data-i18n="have_account">Already registered?</span>
+              <a href="#" onclick="showLogin()" data-i18n="login_link"
+                >Login here</a
+              >
+            </p>
+          </div>
+        </div>
+        <!-- end userPanel -->
+
+        <!-- Bottom links -->
+        <div
+          style="
+            text-align: center;
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+          "
+        >
+          <a
+            href="home.html"
+            style="font-size: 13px; color: var(--text-muted)"
+            data-i18n="back_home"
+            >← Back to Home</a
+          >
+          <span style="color: var(--sand)">·</span>
+          <a
+            href="report.html"
+            style="font-size: 13px; color: var(--orange)"
+            data-i18n="anon_link"
+            >📣 Report Anonymously</a
+          >
+        </div>
+      </div>
+      <!-- end auth-box -->
+    </div>
+    <!-- end auth-page -->
+
+    <!-- JAVASCRIPT -->
+    <script src="js/lang.js"></script>
+
+    <script>
+      /* ── Helper: show alert message ─────────────────────────── */
+      function showAlert(message, type) {
+        const icons = {
+          success: "✅",
+          danger: "❌",
+          warning: "⚠️",
+          info: "ℹ️",
+        };
+        document.getElementById("alertBox").innerHTML = `
+      <div class="alert alert-${type}">
+        <span class="alert-icon">${icons[type] || "ℹ️"}</span>
+        <span>${message}</span>
+      </div>
+    `;
+      }
+
+      /* ── Switch between Admin and User tabs ─────────────────── */
+      function switchTab(tab) {
+        /* Clear any existing alerts */
+        document.getElementById("alertBox").innerHTML = "";
+
+        /* Toggle tab button styles */
+        document
+          .getElementById("tabAdmin")
+          .classList.toggle("active", tab === "admin");
+        document
+          .getElementById("tabUser")
+          .classList.toggle("active", tab === "user");
+
+        /* Show/hide the correct panel */
+        document.getElementById("adminPanel").style.display =
+          tab === "admin" ? "block" : "none";
+        document.getElementById("userPanel").style.display =
+          tab === "user" ? "block" : "none";
+      }
+
+      /* ── Switch between Login and Register views ────────────── */
+      function showRegister() {
+        document.getElementById("loginView").style.display = "none";
+        document.getElementById("registerView").style.display = "block";
+        document.getElementById("alertBox").innerHTML = "";
+      }
+
+      function showLogin() {
+        document.getElementById("loginView").style.display = "block";
+        document.getElementById("registerView").style.display = "none";
+        document.getElementById("alertBox").innerHTML = "";
+      }
+
+      /* ── Admin Login Form ───────────────────────────────────── */
+      document
+        .getElementById("adminForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const btn = e.target.querySelector("button");
+          btn.disabled = true;
+          btn.textContent = "⏳ " + t("loading");
+
+          try {
+            const response = await fetch("/api/auth/admin-login", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                email: document.getElementById("adminEmail").value,
+                password: document.getElementById("adminPass").value,
+              }),
+            });
+
+            const result = await response.json();
+
+            if (result.error) {
+              showAlert(result.error, "danger");
+            } else {
+              /* Redirect to admin dashboard on success */
+              window.location.href = "../admin/home.html";
+            }
+          } catch (error) {
+            showAlert("Could not connect to server.", "danger");
+          }
+
+          btn.disabled = false;
+          btn.innerHTML = t("btn_admin_login");
+        });
+
+      /* ── Community User Login Form ──────────────────────────── */
+      document
+        .getElementById("userForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const btn = e.target.querySelector("button");
+          btn.disabled = true;
+          btn.textContent = "⏳ " + t("loading");
+
+          try {
+            const response = await fetch("/api/auth/user-login", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                username: document.getElementById("userName").value,
+                password: document.getElementById("userPass").value,
+              }),
+            });
+
+            const result = await response.json();
+
+            if (result.error) {
+              showAlert(result.error, "danger");
+            } else {
+              window.location.href = "home.html"; /* Go to home page */
+            }
+          } catch (error) {
+            showAlert("Could not connect to server.", "danger");
+          }
+
+          btn.disabled = false;
+          btn.innerHTML = t("btn_user_login");
+        });
+
+      /* ── Registration Form ──────────────────────────────────── */
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const pass = document.getElementById("regPass").value;
+          const confirm = document.getElementById("regConfirm").value;
+
+          /* Passwords must match */
+          if (pass !== confirm) {
+            showAlert("Passwords do not match.", "warning");
+            return;
+          }
+          /* Password must be at least 6 characters */
+          if (pass.length < 6) {
+            showAlert("Password must be at least 6 characters.", "warning");
+            return;
+          }
+
+          const btn = e.target.querySelector("button");
+          btn.disabled = true;
+          btn.textContent = "⏳ " + t("loading");
+
+          try {
+            const response = await fetch("/api/auth/register", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                username: document.getElementById("regUser").value,
+                phone: document.getElementById("regPhone").value,
+                password: pass,
+              }),
+            });
+
+            const result = await response.json();
+
+            if (result.error) {
+              showAlert(result.error, "danger");
+            } else {
+              showAlert("Account created! You can now login.", "success");
+              showLogin(); /* Switch back to login view */
+            }
+          } catch (error) {
+            showAlert("Could not connect to server.", "danger");
+          }
+
+          btn.disabled = false;
+          btn.innerHTML = t("btn_create");
+        });
+
+      /* ── Check if already logged in ────────────────────────── */
+      /* If user is already logged in, redirect them */
+      async function checkSession() {
+        try {
+          const response = await fetch("/api/auth/me");
+          const data = await response.json();
+          if (data.admin) {
+            window.location.href = "../admin/home.html";
+          } else if (data.user) {
+            window.location.href = "home.html";
+          }
+        } catch (error) {
+          /* Not logged in, stay on the login page */
+        }
+      }
+
+      /* Run session check on load */
+      document.addEventListener("DOMContentLoaded", checkSession);
+    </script>
+  </body>
+</html>

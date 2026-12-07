@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Awareness Resources FGM System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+      <div class="nav-inner">
+        <a href="home.html" class="nav-brand">
+          <div class="emblem">🌿</div>
+          <div>
+            <span class="brand-name">FGM Awareness System</span
+            ><span class="brand-sub">Mandera East Sub-County, Kenya</span>
+          </div>
+        </a>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="nav-links" id="navLinks">
+          <a href="home.html" data-i18n="nav_home">Home</a>
+          <a href="learn.html" data-i18n="nav_learn">Learn About FGM</a>
+          <a href="awareness.html" class="active" data-i18n="nav_resources"
+            >Resources</a
+          >
+          <a href="report.html" class="nav-report" data-i18n="nav_report"
+            >Report Case</a
+          >
+          <a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a>
+          <a href="login.html" data-i18n="nav_login">Login</a>
+          <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">
+            Soomaali 🇸🇴
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <div class="header-inner">
+        <h1 data-i18n="aware_title">FGM Awareness & Education</h1>
+        <p data-i18n="aware_sub">
+          Verified, culturally sensitive resources on health, law, and community
+          support regarding FGM.
+        </p>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <section class="section">
+      <div class="container">
+        <!-- Category filter buttons -->
+        <div class="filter-bar">
+          <span class="filter-label" data-i18n="filter_label">Filter by:</span>
+          <button class="filter-btn active" data-cat="" data-i18n="filter_all">
+            All
+          </button>
+          <button
+            class="filter-btn"
+            data-cat="Health Risks"
+            data-i18n="filter_health"
+          >
+            🏥 Health
+          </button>
+          <button
+            class="filter-btn"
+            data-cat="Legal Framework"
+            data-i18n="filter_legal"
+          >
+            ⚖️ Legal
+          </button>
+          <button
+            class="filter-btn"
+            data-cat="Community Support"
+            data-i18n="filter_support"
+          >
+            🤝 Support
+          </button>
+          <button
+            class="filter-btn"
+            data-cat="Statistics"
+            data-i18n="filter_stats"
+          >
+            📊 Statistics
+          </button>
+          <button class="filter-btn" data-cat="FAQs" data-i18n="filter_faqs">
+            ❓ FAQs
+          </button>
+        </div>
+
+        <!-- Articles grid, filled by JavaScript -->
+        <div class="awareness-grid" id="articlesGrid">
+          <div class="spinner-box">
+            <div class="spinner"></div>
+            <p data-i18n="loading">Loading…</p>
+          </div>
+        </div>
+
+        <section class="campaign-section" aria-labelledby="campaignTitle">
+          <div class="section-head">
+            <div class="section-tag" data-i18n="campaign_tag">Community voices</div>
+            <h2 id="campaignTitle" data-i18n="campaign_title">Change begins when communities speak up</h2>
+            <p data-i18n="campaign_intro">
+              Awareness, solidarity and support help create safer futures for
+              women and girls.
+            </p>
+          </div>
+          <div class="campaign-grid">
+            <figure class="campaign-card">
+              <div class="campaign-card-image">
+                <img
+                  src="images/3.png"
+                  alt="Community demonstration calling for an end to violence against women."
+                  data-i18n-alt="campaign_rights_alt"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                <strong data-i18n="campaign_rights_title">Stand together for safety and dignity</strong>
+                <span data-i18n="campaign_rights_caption">Community voices can challenge violence and support change.</span>
+              </figcaption>
+            </figure>
+            <figure class="campaign-card">
+              <div class="campaign-card-image">
+                <img
+                  src="images/5.png"
+                  alt="Black-and-white campaign poster calling for an end to FGM."
+                  data-i18n-alt="campaign_stop_alt"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                <strong data-i18n="campaign_stop_title">A clear message: end FGM</strong>
+                <span data-i18n="campaign_stop_caption">Every girl deserves protection, health and choice.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- Emergency section at bottom -->
+        <div class="emergency-box">
+          <h2 data-i18n="emerg_title">Need Immediate Help?</h2>
+          <p data-i18n="emerg_text">
+            If a girl is in immediate danger, contact emergency services now.
+          </p>
+          <div class="hotlines">
+            <div class="hotline-card">
+              <div class="h-label" data-i18n="emerg_helpline">
+                National Helpline
+              </div>
+              <div class="h-num">116</div>
+              <div class="h-sub" data-i18n="emerg_free">Free · 24/7</div>
+            </div>
+            <div class="hotline-card">
+              <div class="h-label" data-i18n="emerg_gender">
+                Gender Violence
+              </div>
+              <div class="h-num">1195</div>
+              <div class="h-sub" data-i18n="emerg_free">Free · 24/7</div>
+            </div>
+            <div class="hotline-card">
+              <div class="h-label" data-i18n="emerg_police">
+                Police Emergency
+              </div>
+              <div class="h-num">999</div>
+              <div class="h-sub" data-i18n="emerg_emergency">Emergency</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-bottom" style="max-width: 1200px; margin: 0 auto">
+        <span
+          >© 2025
+          <span data-i18n="footer_copy"
+            >FGM Awareness & Reporting System</span
+          ></span
+        >
+        <span
+          >Emergency:
+          <strong style="color: var(--orange-light)">116</strong></span
+        >
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/lang.js"></script>
+    <script src="js/session.js"></script>
+
+    <script>
+      /* Category styles mapping */
+      const catStyles = {
+        "Health Risks": { cls: "cat-health", icon: "🏥" },
+        "Legal Framework": { cls: "cat-legal", icon: "⚖️" },
+        "Community Support": { cls: "cat-support", icon: "🤝" },
+        Statistics: { cls: "cat-stats", icon: "📊" },
+        FAQs: { cls: "cat-faqs", icon: "❓" },
+      };
+
+      /* Currently selected category filter */
+      let activeCategory = "";
+
+      /* Hamburger menu */
+      document
+        .getElementById("hamburger")
+        .addEventListener("click", function () {
+          document.getElementById("navLinks").classList.toggle("open");
+        });
+
+      /* ── Load articles from API ─────────────────────────────── */
+      async function loadArticles(category) {
+        const grid = document.getElementById("articlesGrid");
+
+        /* Show loading spinner */
+        grid.innerHTML =
+          '<div class="spinner-box"><div class="spinner"></div></div>';
+
+        /* Build the URL and add the selected category filter. */
+        let url = "/api/awareness";
+        if (category) {
+          url += "?category=" + encodeURIComponent(category);
+        }
+
+        try {
+          const response = await fetch(url);
+          const articles = await response.json();
+
+          if (articles.length === 0) {
+            grid.innerHTML =
+              '<div class="alert alert-info"><span class="alert-icon">ℹ️</span><span data-i18n="no_data">No articles found.</span></div>';
+            applyTranslations();
+            return;
+          }
+
+          /* Build article cards */
+          grid.innerHTML = articles
+            .map(function (article) {
+              const style = catStyles[article.Category] || {
+                cls: "",
+                icon: "📄",
+              };
+              const date = new Date(article.CreatedAt).toLocaleDateString(
+                "en-KE",
+                { day: "2-digit", month: "short", year: "numeric" },
+              );
+
+              return `
+          <div class="article-card">
+            <div class="article-cat ${style.cls}">${style.icon} ${article.Category}</div>
+            <div class="article-body">
+              <h3>${article.Title}</h3>
+              <p style="white-space:pre-line">${article.Body}</p>
+              <div class="article-date">
+                <span data-i18n="published_on">Published</span> ${date}
+              </div>
+            </div>
+          </div>
+        `;
+            })
+            .join("");
+
+          applyTranslations(); /* Apply language to new elements */
+        } catch (error) {
+          grid.innerHTML =
+            '<p style="color:var(--text-muted); text-align:center; padding:40px">Connect the backend server to load articles.</p>';
+        }
+      }
+
+      /* ── Filter button click handler ────────────────────────── */
+      document.querySelectorAll(".filter-btn").forEach(function (button) {
+        button.addEventListener("click", function () {
+          /* Remove "active" from all buttons, add to clicked one */
+          document.querySelectorAll(".filter-btn").forEach(function (b) {
+            b.classList.remove("active");
+          });
+          button.classList.add("active");
+
+          /* Load articles for the selected category */
+          activeCategory = button.getAttribute("data-cat");
+          loadArticles(activeCategory);
+        });
+      });
+
+      /* ── Run on page load ───────────────────────────────────── */
+      document.addEventListener("DOMContentLoaded", function () {
+        loadArticles(""); /* Load all articles by default */
+      });
+    </script>
+  </body>
+</html>

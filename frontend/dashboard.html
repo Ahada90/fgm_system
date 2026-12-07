@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard FGM Awareness System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Chart.js library for drawing charts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+      <div class="nav-inner">
+        <a href="home.html" class="nav-brand">
+          <div class="emblem">🌿</div>
+          <div>
+            <span class="brand-name">FGM Awareness System</span
+            ><span class="brand-sub">Mandera East Sub-County, Kenya</span>
+          </div>
+        </a>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="nav-links" id="navLinks">
+          <a href="home.html" data-i18n="nav_home">Home</a>
+          <a href="learn.html" data-i18n="nav_learn">Learn About FGM</a>
+          <a href="awareness.html" data-i18n="nav_resources">Resources</a>
+          <a href="report.html" class="nav-report" data-i18n="nav_report"
+            >Report Case</a
+          >
+          <a href="dashboard.html" class="active" data-i18n="nav_dashboard"
+            >Dashboard</a
+          >
+          <a href="login.html" data-i18n="nav_login">Login</a>
+          <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">
+            Soomaali 🇸🇴
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <div class="header-inner">
+        <h1 data-i18n="dash_title">Stakeholder Dashboard</h1>
+        <p data-i18n="dash_sub">
+          Real-time data visualisation of FGM reports and trends in Mandera East
+          Sub-County
+        </p>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <section class="section">
+      <div class="container">
+        <!-- Stat Cards Row -->
+        <div class="dash-stats">
+          <div class="stat-card">
+            <div class="s-icon icon-green">📋</div>
+            <div>
+              <div class="s-num" id="dTotal">...</div>
+              <div class="s-lbl" data-i18n="lbl_total">Total Reports</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="s-icon icon-gold">⏳</div>
+            <div>
+              <div class="s-num" id="dPending">...</div>
+              <div class="s-lbl" data-i18n="lbl_pending">Pending</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="s-icon icon-sand">🔍</div>
+            <div>
+              <div class="s-num" id="dReview">...</div>
+              <div class="s-lbl" data-i18n="lbl_review">Under Review</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="s-icon icon-green">✅</div>
+            <div>
+              <div class="s-num" id="dResolved">...</div>
+              <div class="s-lbl" data-i18n="lbl_resolved">Resolved</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="s-icon icon-orange">🔒</div>
+            <div>
+              <div class="s-num" id="dAnon">...</div>
+              <div class="s-lbl" data-i18n="lbl_anonymous">
+                Anonymous Reports
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two charts side by side -->
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-bottom: 22px;
+          "
+        >
+          <!-- Chart 1: Reports by Type (Doughnut chart) -->
+          <div class="panel">
+            <div class="panel-head">
+              <h3 data-i18n="panel_by_type">Reports by Type</h3>
+            </div>
+            <div class="panel-body">
+              <canvas id="typeChart" height="230"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2: Status Overview (Bar chart) -->
+          <div class="panel">
+            <div class="panel-head">
+              <h3 data-i18n="panel_by_status">Status Overview</h3>
+            </div>
+            <div class="panel-body">
+              <canvas id="statusChart" height="230"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monthly trend (full width) -->
+        <div class="panel" style="margin-bottom: 22px">
+          <div class="panel-head">
+            <h3 data-i18n="panel_monthly">Monthly Trend (Last 6 Months)</h3>
+          </div>
+          <div class="panel-body">
+            <canvas id="monthChart" height="110"></canvas>
+          </div>
+        </div>
+
+        <!-- Reports by Ward (bar chart) -->
+        <div class="panel" style="margin-bottom: 22px">
+          <div class="panel-head">
+            <h3 data-i18n="panel_by_ward">Reports by Ward</h3>
+          </div>
+          <div class="panel-body" id="wardBars">
+            <div class="spinner-box"><div class="spinner"></div></div>
+          </div>
+        </div>
+
+        <!-- Recent reports table -->
+        <div class="panel">
+          <div class="panel-head">
+            <h3 data-i18n="panel_recent">Recent Reports</h3>
+            <span
+              style="font-size: 13px; color: var(--text-muted)"
+              data-i18n="sensitive_note"
+              >Sensitive details hidden in public view</span
+            >
+          </div>
+          <div class="table-wrap" style="box-shadow: none; border: none">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="col_ref">Ref Code</th>
+                  <th data-i18n="col_ward">Ward</th>
+                  <th data-i18n="col_type">Report Type</th>
+                  <th data-i18n="col_status">Status</th>
+                  <th data-i18n="col_date">Date</th>
+                </tr>
+              </thead>
+              <tbody id="recentTable">
+                <tr>
+                  <td colspan="5" style="text-align: center; padding: 28px">
+                    <div class="spinner"></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-bottom" style="max-width: 1200px; margin: 0 auto">
+        <span
+          >© 2025
+          <span data-i18n="footer_copy"
+            >FGM Awareness & Reporting System</span
+          ></span
+        >
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/lang.js"></script>
+    <script src="js/session.js"></script>
+
+    <script>
+      /* Hamburger menu */
+      document
+        .getElementById("hamburger")
+        .addEventListener("click", function () {
+          document.getElementById("navLinks").classList.toggle("open");
+        });
+
+      /* ── Helper: get badge HTML for a status ───────────────── */
+      function statusBadge(status) {
+        const map = {
+          Pending: "badge-pending",
+          "Under Review": "badge-review",
+          Resolved: "badge-resolved",
+          Dismissed: "badge-dismissed",
+        };
+        const cls = map[status] || "badge-pending";
+        return '<span class="badge ' + cls + '">' + status + "</span>";
+      }
+
+      /* ── Helper: format a reference code ───────────────────── */
+      function refCode(id) {
+        return "FGM-" + String(id).padStart(5, "0");
+      }
+
+      /* ── Helper: format a date ──────────────────────────────── */
+      function formatDate(dateStr) {
+        if (!dateStr) return "Not available";
+        return new Date(dateStr).toLocaleDateString("en-KE", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+      }
+
+      /* ── Load all dashboard data from API ───────────────────── */
+      async function loadDashboard() {
+        try {
+          const response = await fetch("/api/stats");
+          const data = await response.json();
+
+          const { counts, byWard, byType, monthly, recent } = data;
+
+          /* 1. Fill stat cards */
+          document.getElementById("dTotal").textContent = counts.total || "0";
+          document.getElementById("dPending").textContent =
+            counts.pending || "0";
+          document.getElementById("dReview").textContent =
+            counts.under_review || "0";
+          document.getElementById("dResolved").textContent =
+            counts.resolved || "0";
+          document.getElementById("dAnon").textContent =
+            counts.anonymous || "0";
+
+          /* 2. Chart settings shared by all charts */
+          const chartDefaults = {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: {
+                  font: { family: "DM Sans, system-ui", size: 13 },
+                  padding: 16,
+                },
+              },
+            },
+          };
+
+          /* 3. Doughnut chart: Reports by Type */
+          new Chart(document.getElementById("typeChart"), {
+            type: "doughnut",
+            data: {
+              labels: byType.map(function (r) {
+                return r.ReportType;
+              }),
+              datasets: [
+                {
+                  data: byType.map(function (r) {
+                    return r.cnt;
+                  }),
+                  backgroundColor: ["#2d5a3d", "#c4622d", "#c49a30", "#3a7ab8"],
+                  borderWidth: 3,
+                  borderColor: "#faf7f2",
+                },
+              ],
+            },
+            options: Object.assign({}, chartDefaults, { cutout: "60%" }),
+          });
+
+          /* 4. Bar chart: Status overview */
+          new Chart(document.getElementById("statusChart"), {
+            type: "bar",
+            data: {
+              labels: ["Pending", "Under Review", "Resolved", "Dismissed"],
+              datasets: [
+                {
+                  label: "Reports",
+                  data: [
+                    counts.pending,
+                    counts.under_review,
+                    counts.resolved,
+                    counts.dismissed,
+                  ],
+                  backgroundColor: ["#fdf5e0", "#e8f2fb", "#edf7f0", "#f4f4f0"],
+                  borderColor: ["#c49a30", "#3a7ab8", "#3d7a52", "#9a9a90"],
+                  borderWidth: 2,
+                  borderRadius: 8,
+                },
+              ],
+            },
+            options: Object.assign({}, chartDefaults, {
+              plugins: { legend: { display: false } },
+              scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } },
+            }),
+          });
+
+          /* 5. Line chart: Monthly trend */
+          new Chart(document.getElementById("monthChart"), {
+            type: "line",
+            data: {
+              labels: monthly.map(function (r) {
+                return r.mo;
+              }),
+              datasets: [
+                {
+                  label: "Reports Submitted",
+                  data: monthly.map(function (r) {
+                    return r.cnt;
+                  }),
+                  borderColor: "#2d5a3d",
+                  backgroundColor: "rgba(45,90,61,.08)",
+                  tension: 0.4,
+                  fill: true,
+                  pointBackgroundColor: "#c4622d",
+                  pointRadius: 5,
+                },
+              ],
+            },
+            options: Object.assign({}, chartDefaults, {
+              scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } },
+            }),
+          });
+
+          /* 6. Ward progress bars */
+          const wardEl = document.getElementById("wardBars");
+          if (!byWard || byWard.length === 0) {
+            wardEl.innerHTML =
+              '<p style="color:var(--text-muted)">No ward data yet.</p>';
+          } else {
+            const maxCount = byWard[0].cnt; /* first is highest (sorted DESC) */
+            wardEl.innerHTML = byWard
+              .map(function (w) {
+                const pct = Math.round((w.cnt / maxCount) * 100);
+                return `
+            <div class="ward-bar">
+              <div class="w-label">
+                <span>${w.Ward || "Unknown"}</span>
+                <span style="color:var(--green-mid); font-weight:700">${w.cnt} report${w.cnt !== 1 ? "s" : ""}</span>
+              </div>
+              <div class="w-track">
+                <div class="w-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+              })
+              .join("");
+          }
+
+          /* 7. Recent reports table */
+          const tbody = document.getElementById("recentTable");
+          if (!recent || recent.length === 0) {
+            tbody.innerHTML =
+              '<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:28px">No reports yet.</td></tr>';
+          } else {
+            tbody.innerHTML = recent
+              .map(function (r) {
+                return `
+            <tr>
+              <td><strong>${refCode(r.ReportID)}</strong></td>
+              <td>${r.Ward || "Not recorded"}</td>
+              <td>${r.ReportType}</td>
+              <td>${statusBadge(r.Status)}</td>
+              <td>${formatDate(r.CreatedAt)}</td>
+            </tr>
+          `;
+              })
+              .join("");
+          }
+        } catch (error) {
+          /* Show placeholder message if server is not connected */
+          console.log(
+            "Dashboard: Connect the backend server to see live data.",
+          );
+          document.getElementById("wardBars").innerHTML =
+            '<p style="color:var(--text-muted); text-align:center; padding:20px">Connect the backend to see ward data.</p>';
+          document.getElementById("recentTable").innerHTML =
+            '<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:28px">Connect the backend to see reports.</td></tr>';
+        }
+      }
+
+      /* Run when page loads */
+      document.addEventListener("DOMContentLoaded", loadDashboard);
+    </script>
+  </body>
+</html>

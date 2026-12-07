@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard FGM System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Load main stylesheet first, then admin overrides -->
+    <link rel="stylesheet" href="../frontend/css/style.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <!-- ============================================================
+     ADMIN LAYOUT: Sidebar + Main Content
+     ============================================================ -->
+    <div class="admin-layout">
+      <!-- ── LEFT SIDEBAR ── -->
+      <aside class="sidebar">
+        <div class="sb-brand">
+          <div class="sb-icon">🌿</div>
+          <span class="sb-name">FGM Admin Panel</span>
+          <span class="sb-sub">Mandera East Sub-County</span>
+        </div>
+
+        <nav class="sb-nav">
+          <!-- Main navigation group -->
+          <div class="sb-group">
+            <div class="sb-group-title">Main</div>
+            <a href="home.html" class="active">
+              <span class="sb-icon">📊</span> Dashboard
+            </a>
+            <a href="reports.html">
+              <span class="sb-icon">📋</span> Manage Reports
+            </a>
+            <a href="awareness.html">
+              <span class="sb-icon">📚</span> Awareness Content
+            </a>
+          </div>
+
+          <!-- Administration group (admin role only) -->
+          <div class="sb-group" id="adminOnlyNav">
+            <div class="sb-group-title">Administration</div>
+            <a href="users.html"> <span class="sb-icon">👥</span> Users </a>
+            <a href="officers.html">
+              <span class="sb-icon">🛡️</span> Officers & Admins
+            </a>
+          </div>
+
+          <!-- Links to public site -->
+          <div class="sb-group">
+            <div class="sb-group-title">Public Site</div>
+            <a href="../frontend/home.html" target="_blank">
+              <span class="sb-icon">🌐</span> View Public Site
+            </a>
+            <a href="../frontend/dashboard.html" target="_blank">
+              <span class="sb-icon">📈</span> Public Dashboard
+            </a>
+          </div>
+        </nav>
+
+        <!-- Logout at bottom of sidebar -->
+        <div class="sb-footer">
+          <a
+            href="#"
+            id="logoutBtn"
+            style="
+              color: rgba(247, 242, 235, 0.55);
+              font-size: 13px;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            "
+          >
+            🚪 Logout (<span id="adminNameDisplay">…</span>)
+          </a>
+        </div>
+      </aside>
+
+      <!-- ── MAIN CONTENT AREA ── -->
+      <main class="admin-main">
+        <!-- Top bar -->
+        <div class="admin-topbar">
+          <h1>Dashboard Overview</h1>
+          <div class="topbar-right">
+            <span class="admin-name">
+              👤 <span id="adminNameTop">…</span> ·
+              <strong id="adminRoleTop">…</strong>
+            </span>
+            <a href="../frontend/report.html" class="btn btn-orange btn-sm"
+              >📣 New Report</a
+            >
+          </div>
+        </div>
+
+        <!-- Page content -->
+        <div class="admin-content">
+          <!-- Alert box (for pending reports warning) -->
+          <div id="alertBox"></div>
+
+          <!-- Stat cards row -->
+          <div class="admin-stats">
+            <div class="stat-card">
+              <div class="s-icon icon-green">📋</div>
+              <div>
+                <div class="s-num" id="sTotal">...</div>
+                <div class="s-lbl">Total Reports</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="s-icon icon-gold">⏳</div>
+              <div>
+                <div class="s-num" id="sPending">...</div>
+                <div class="s-lbl">Pending</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="s-icon icon-sand">🔍</div>
+              <div>
+                <div class="s-num" id="sReview">...</div>
+                <div class="s-lbl">Under Review</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="s-icon icon-green">✅</div>
+              <div>
+                <div class="s-num" id="sResolved">...</div>
+                <div class="s-lbl">Resolved</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="s-icon icon-orange">👥</div>
+              <div>
+                <div class="s-num" id="sUsers">...</div>
+                <div class="s-lbl">Registered Users</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="s-icon icon-sand">📚</div>
+              <div>
+                <div class="s-num" id="sContent">...</div>
+                <div class="s-lbl">Published Articles</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Two panels side by side: recent reports + ward summary -->
+          <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 22px">
+            <!-- Recent Reports panel -->
+            <div class="panel">
+              <div class="panel-head">
+                <h3>📋 Recent Reports</h3>
+                <a href="reports.html" class="btn btn-orange btn-sm"
+                  >View All</a
+                >
+              </div>
+              <div class="table-wrap" style="box-shadow: none; border: none">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Ref</th>
+                      <th>Type</th>
+                      <th>Ward</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentTable">
+                    <tr>
+                      <td colspan="6" style="text-align: center; padding: 24px">
+                        <div class="spinner"></div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Ward Summary panel -->
+            <div class="panel">
+              <div class="panel-head"><h3>📍 Top Wards</h3></div>
+              <div class="panel-body" id="wardPanel">
+                <div class="spinner-box"><div class="spinner"></div></div>
+              </div>
+            </div>
+          </div>
+          <!-- end two-column grid -->
+        </div>
+        <!-- end admin-content -->
+      </main>
+    </div>
+    <!-- end admin-layout -->
+
+    <!-- JAVASCRIPT -->
+    <script>
+      /* ── Helper: Show alert message ─────────────────────────── */
+      function showAlert(message, type) {
+        const icons = {
+          success: "✅",
+          danger: "❌",
+          warning: "⚠️",
+          info: "ℹ️",
+        };
+        document.getElementById("alertBox").innerHTML = `
+      <div class="alert alert-${type}">
+        <span class="alert-icon">${icons[type] || "ℹ️"}</span>
+        <div>${message}</div>
+      </div>
+    `;
+      }
+
+      /* ── Helper: format reference code ─────────────────────── */
+      function refCode(id) {
+        return "FGM-" + String(id).padStart(5, "0");
+      }
+
+      /* ── Helper: format date ────────────────────────────────── */
+      function formatDate(d) {
+        if (!d) return "Not available";
+        return new Date(d).toLocaleDateString("en-KE", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+      }
+
+      /* ── Helper: status badge HTML ──────────────────────────── */
+      function badge(status) {
+        const map = {
+          Pending: "badge-pending",
+          "Under Review": "badge-review",
+          Resolved: "badge-resolved",
+          Dismissed: "badge-dismissed",
+        };
+        return `<span class="badge ${map[status] || "badge-pending"}">${status}</span>`;
+      }
+
+      /* ── Check admin session ────────────────────────────────── */
+      /* If not logged in, redirect to login page */
+      async function checkAuth() {
+        try {
+          const response = await fetch("/api/auth/me");
+          const me = await response.json();
+
+          if (!me.admin) {
+            /* Not logged in, go to the login page */
+            window.location.href = "../frontend/login.html";
+            return null;
+          }
+
+          /* Fill in admin name and role in the UI */
+          document.getElementById("adminNameDisplay").textContent =
+            me.admin.name;
+          document.getElementById("adminNameTop").textContent = me.admin.name;
+          document.getElementById("adminRoleTop").textContent =
+            me.admin.role.charAt(0).toUpperCase() + me.admin.role.slice(1);
+
+          /* Hide admin-only menu items for field officers */
+          if (me.admin.role !== "admin") {
+            const adminNav = document.getElementById("adminOnlyNav");
+            if (adminNav) adminNav.style.display = "none";
+          }
+
+          return me.admin;
+        } catch (error) {
+          window.location.href = "../frontend/login.html";
+          return null;
+        }
+      }
+
+      /* ── Logout button ──────────────────────────────────────── */
+      document
+        .getElementById("logoutBtn")
+        .addEventListener("click", async function (e) {
+          e.preventDefault();
+          await fetch("/api/auth/logout", { method: "POST" });
+          window.location.href = "../frontend/login.html";
+        });
+
+      /* ── Load dashboard data ────────────────────────────────── */
+      async function loadDashboard() {
+        try {
+          const response = await fetch("/api/admin/summary");
+          const data = await response.json();
+
+          const { counts, users, content, recent, byWard } = data;
+
+          /* Fill stat numbers */
+          document.getElementById("sTotal").textContent = counts.total || "0";
+          document.getElementById("sPending").textContent =
+            counts.pending || "0";
+          document.getElementById("sReview").textContent =
+            counts.under_review || "0";
+          document.getElementById("sResolved").textContent =
+            counts.resolved || "0";
+          document.getElementById("sUsers").textContent = users || "0";
+          document.getElementById("sContent").textContent = content || "0";
+
+          /* Alert if there are pending reports to review */
+          if (counts.pending > 0) {
+            showAlert(
+              `⚠️ You have <strong>${counts.pending}</strong> pending report(s) awaiting review. <a href="reports.html?status=Pending" style="font-weight:700">Review now →</a>`,
+              "warning",
+            );
+          }
+
+          /* Recent reports table */
+          const tbody = document.getElementById("recentTable");
+          if (!recent || recent.length === 0) {
+            tbody.innerHTML =
+              '<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:24px">No reports yet.</td></tr>';
+          } else {
+            tbody.innerHTML = recent
+              .map(function (r) {
+                return `
+            <tr>
+              <td><strong>${refCode(r.ReportID)}</strong></td>
+              <td>${r.ReportType}</td>
+              <td>${r.Ward || "Not recorded"}</td>
+              <td>${badge(r.Status)}</td>
+              <td>${formatDate(r.CreatedAt)}</td>
+              <td>
+                <a href="reports.html?view=${r.ReportID}" class="btn btn-orange btn-sm">View</a>
+              </td>
+            </tr>
+          `;
+              })
+              .join("");
+          }
+
+          /* Ward bars */
+          const wardEl = document.getElementById("wardPanel");
+          if (!byWard || byWard.length === 0) {
+            wardEl.innerHTML =
+              '<p style="color:var(--text-muted); font-size:14px">No ward data yet.</p>';
+          } else {
+            const max = byWard[0].cnt;
+            wardEl.innerHTML = byWard
+              .map(function (w) {
+                const pct = Math.round((w.cnt / max) * 100);
+                return `
+            <div class="ward-bar">
+              <div class="w-label">
+                <span>${w.Ward || "Unknown"}</span>
+                <span style="color:var(--green-mid); font-weight:700">${w.cnt}</span>
+              </div>
+              <div class="w-track">
+                <div class="w-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+              })
+              .join("");
+          }
+        } catch (error) {
+          showAlert(
+            "Could not load dashboard data. Make sure the backend is running.",
+            "danger",
+          );
+        }
+      }
+
+      /* ── Run on page load ───────────────────────────────────── */
+      document.addEventListener("DOMContentLoaded", async function () {
+        const admin = await checkAuth(); /* Check login first */
+        if (admin) {
+          loadDashboard(); /* Then load data */
+        }
+      });
+    </script>
+  </body>
+</html>

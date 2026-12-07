@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Officers & Admins FGM Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../frontend/css/style.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <div class="admin-layout">
+      <aside class="sidebar">
+        <div class="sb-brand">
+          <div class="sb-icon">🌿</div>
+          <span class="sb-name">FGM Admin Panel</span
+          ><span class="sb-sub">Mandera East</span>
+        </div>
+        <nav class="sb-nav">
+          <div class="sb-group">
+            <div class="sb-group-title">Main</div>
+            <a href="home.html"><span class="sb-icon">📊</span> Dashboard</a>
+            <a href="reports.html"
+              ><span class="sb-icon">📋</span> Manage Reports</a
+            >
+            <a href="awareness.html"
+              ><span class="sb-icon">📚</span> Awareness Content</a
+            >
+          </div>
+          <div class="sb-group">
+            <div class="sb-group-title">Administration</div>
+            <a href="users.html"><span class="sb-icon">👥</span> Users</a>
+            <a href="officers.html" class="active"
+              ><span class="sb-icon">🛡️</span> Officers & Admins</a
+            >
+          </div>
+        </nav>
+        <div class="sb-footer">
+          <a
+            href="#"
+            id="logoutBtn"
+            style="
+              color: rgba(247, 242, 235, 0.55);
+              font-size: 13px;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            "
+            >🚪 Logout</a
+          >
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <div class="admin-topbar"><h1>🛡️ Officers & Admins</h1></div>
+        <div class="admin-content">
+          <div id="alertBox"></div>
+
+          <!-- Add officer form -->
+          <div class="admin-form-box">
+            <h3>➕ Add New Officer or Admin</h3>
+            <form id="addOfficerForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="oName"
+                    >Full Name <span class="req">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="oName"
+                    class="form-control"
+                    placeholder="Full name"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="oEmail">Email <span class="req">*</span></label>
+                  <input
+                    type="email"
+                    id="oEmail"
+                    class="form-control"
+                    placeholder="Email address"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="oPass">Password <span class="req">*</span></label>
+                  <input
+                    type="password"
+                    id="oPass"
+                    class="form-control"
+                    placeholder="Minimum 6 characters"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="oRole">Role</label>
+                  <select id="oRole" class="form-control">
+                    <option value="officer">Field Officer</option>
+                    <option value="admin">Administrator</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-orange" id="addOfficerBtn">
+                ➕ Add Account
+              </button>
+            </form>
+          </div>
+
+          <!-- Officers table -->
+          <div class="panel">
+            <div class="panel-head">
+              <h3>
+                All Officers & Admins
+                <span
+                  id="officerCount"
+                  style="
+                    font-size: 14px;
+                    color: var(--text-muted);
+                    font-weight: 400;
+                  "
+                ></span>
+              </h3>
+            </div>
+            <div class="table-wrap" style="box-shadow: none; border: none">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Created</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="officersTable">
+                  <tr>
+                    <td colspan="5" style="text-align: center; padding: 28px">
+                      <div class="spinner"></div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      /* ── State ────────────────────────────────────────────────── */
+      let myAdminId =
+        null; /* Track current user's ID to prevent self-deletion */
+
+      function showAlert(msg, type) {
+        document.getElementById("alertBox").innerHTML =
+          `<div class="alert alert-${type}"><span class="alert-icon">${type === "success" ? "✅" : "❌"}</span><div>${msg}</div></div>`;
+      }
+      function formatDate(d) {
+        if (!d) return "Not available";
+        return new Date(d).toLocaleDateString("en-KE", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+      }
+
+      document
+        .getElementById("logoutBtn")
+        .addEventListener("click", async function (e) {
+          e.preventDefault();
+          await fetch("/api/auth/logout", { method: "POST" });
+          window.location.href = "../frontend/login.html";
+        });
+
+      async function loadOfficers() {
+        /* This page is admin-only. Officers cannot manage accounts. */
+        const res = await fetch("/api/auth/me");
+        const me = await res.json();
+        if (!me.admin || me.admin.role !== "admin") {
+          window.location.href = "../frontend/login.html";
+          return;
+        }
+        myAdminId = me.admin.id; /* Save for use in delete protection */
+
+        const tbody = document.getElementById("officersTable");
+        try {
+          const r = await fetch("/api/officers");
+          const officers = await r.json();
+          document.getElementById("officerCount").textContent =
+            "(" + officers.length + ")";
+
+          tbody.innerHTML = officers
+            .map(function (o) {
+              /* Role badge */
+              const roleBadge =
+                o.Role === "admin"
+                  ? '<span class="badge badge-review">Administrator</span>'
+                  : '<span class="badge badge-resolved">Field Officer</span>';
+
+              /* You label + disable delete for own account */
+              const isMe = o.AdminID === myAdminId;
+              const youTag = isMe
+                ? ' <span class="badge badge-pending">You</span>'
+                : "";
+              const delBtn = isMe
+                ? '<em style="font-size:12px; color:var(--text-muted)">Cannot delete own account</em>'
+                : `<button class="btn btn-red btn-sm" onclick="deleteOfficer(${o.AdminID}, '${o.AdminName.replace(/'/g, "\\'")}')">🗑️ Delete</button>`;
+
+              return `
+          <tr>
+            <td><strong>${o.AdminName}</strong>${youTag}</td>
+            <td>${o.Email}</td>
+            <td>${roleBadge}</td>
+            <td>${formatDate(o.CreatedAt)}</td>
+            <td>${delBtn}</td>
+          </tr>
+        `;
+            })
+            .join("");
+        } catch (error) {
+          tbody.innerHTML =
+            '<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:28px">Could not load officers.</td></tr>';
+        }
+      }
+
+      /* Add new officer */
+      document
+        .getElementById("addOfficerForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const btn = document.getElementById("addOfficerBtn");
+          btn.disabled = true;
+          btn.textContent = "⏳ Adding…";
+
+          try {
+            const res = await fetch("/api/officers", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                name: document.getElementById("oName").value.trim(),
+                email: document.getElementById("oEmail").value.trim(),
+                password: document.getElementById("oPass").value,
+                role: document.getElementById("oRole").value,
+              }),
+            });
+            const result = await res.json();
+            if (result.error) {
+              showAlert(result.error, "danger");
+            } else {
+              showAlert("Account added successfully!", "success");
+              e.target.reset();
+              loadOfficers();
+            }
+          } catch (error) {
+            showAlert("Could not add account.", "danger");
+          }
+
+          btn.disabled = false;
+          btn.textContent = "➕ Add Account";
+        });
+
+      async function deleteOfficer(id, name) {
+        if (
+          !confirm('Delete account for "' + name + '"? This cannot be undone.')
+        )
+          return;
+        const res = await fetch("/api/officers/" + id, { method: "DELETE" });
+        const result = await res.json();
+        if (result.error) {
+          showAlert(result.error, "danger");
+        } else {
+          showAlert("Account deleted.", "success");
+          loadOfficers();
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", loadOfficers);
+    </script>
+  </body>
+</html>
