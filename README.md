@@ -113,6 +113,8 @@ GitHub Pages can host static HTML, CSS, JavaScript, and images; it cannot run th
 
 This project concerns highly sensitive reports. Do not collect real reports or publish real case data through a demo deployment. A production service requires a separately hosted, secured backend and a privacy/security review.
 
+To publish the static preview, push the project to the `main` branch, then open the repository's **Settings → Pages** and set the source to **GitHub Actions**. The workflow deploys only the `frontend/` folder. When the workflow completes, the site URL is `https://ahada90.github.io/fgm_system/`. The public preview disables report and login forms.
+
 ---
 
 ## 📄 Page Summary
