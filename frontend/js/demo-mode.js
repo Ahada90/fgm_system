@@ -1,9 +1,13 @@
-if (window.location.hostname.endsWith(".github.io")) {
+const hostname = window.location.hostname;
+const isStaticDemoHost =
+  hostname.endsWith(".github.io") || hostname.endsWith(".vercel.app");
+
+if (isStaticDemoHost) {
   const notice = document.createElement("div");
   notice.className = "alert alert-warning";
   notice.setAttribute("role", "status");
   notice.textContent =
-    "Static GitHub Pages preview: login, reports, and database features are unavailable. Do not enter real case details or passwords.";
+    "Static website preview: login, reports, and database features are unavailable. Do not enter real case details or passwords.";
 
   const navbar = document.querySelector(".navbar");
   if (navbar) {

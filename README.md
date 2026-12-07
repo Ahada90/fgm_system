@@ -113,7 +113,9 @@ GitHub Pages can host static HTML, CSS, JavaScript, and images; it cannot run th
 
 This project concerns highly sensitive reports. Do not collect real reports or publish real case data through a demo deployment. A production service requires a separately hosted, secured backend and a privacy/security review.
 
-To publish the static preview, push the project to the `main` branch, then open the repository's **Settings → Pages** and set the source to **GitHub Actions**. The workflow deploys only the `frontend/` folder. When the workflow completes, the site URL is `https://ahada90.github.io/fgm_system/`. The public preview disables report and login forms.
+To publish the static preview, push the project to the `main` branch, then open the repository's **Settings → Pages** and set the source to **GitHub Actions**. The workflow deploys only the `frontend/` folder. When the workflow completes, the site URL is `https://ahada90.github.io/fgm_system/`.
+
+Vercel can host the same frontend. Import `Ahada90/fgm_system` from GitHub, set **Framework Preset** to **Other**, **Root Directory** to `frontend`, leave the build command empty, and use `.` as the output directory. Vercel also hosts only static files in this setup; the public preview disables report and login forms on GitHub Pages and Vercel.
 
 ---
 
