@@ -195,6 +195,7 @@ const TRANSLATIONS = {
 
     /* ── FOOTER ── */
     footer_brand_desc: "A safe, confidential platform for reporting FGM cases and accessing educational resources in Mandera East Sub-County, Kenya.",
+    footer_system_name: "FGM Awareness System",
     footer_emergency:  "Emergency Helpline:",
     footer_links:      "Quick Links",
     footer_resources:  "Key Resources",
@@ -575,7 +576,7 @@ const TRANSLATIONS = {
     faq5_question: "Bulshooyinku ma joojin karaan FGM iyaga oo aan lumin dhaqankooda?",
     faq5_answer: "Haa, bulshooyin badanna hore ayay u sameeyeen. Boqolaal bulsho oo Afrika ku nool ayaa joojiyay FGM iyagoo ilaashaday aqoonsigooda, dabaaldegyadooda iyo xafladaha qaangaarnimada. Xaflado kale ayaa beddeli kara gudniinka iyada oo aan waxyeello la geysan. Dhaqanku wuu isbeddelaa; bulshadu waxay dooran kartaa waxa ay ilaalinayso iyo waxa ay ka tegayso.",
     report_submit_anonymous: "📣 Gudbi Warbixin Qarsoodi ah",
-    footer_system_name: "🌿 Nidaamka Wacyigelinta FGM",
+    footer_system_name: "Nidaamka Wacyigelinta FGM",
     footer_emergency_label: "Gurmad",
     nav_report_anonymous: "📣 Warbixin Qarsoodi ah",
     ref_who: "WHO: Xaashida Xogta FGM",

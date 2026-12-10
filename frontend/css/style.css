@@ -133,13 +133,22 @@ ul {
 .nav-brand .emblem {
   width: 38px;
   height: 38px;
-  background: var(--orange);
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
   flex-shrink: 0;
+}
+.nav-brand .emblem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.footer-col h4 .footer-mark {
+  width: 28px;
+  height: 28px;
+  margin-right: 6px;
+  vertical-align: middle;
 }
 .nav-brand .brand-name {
   font-family: var(--font-heading);
@@ -1330,7 +1339,12 @@ tbody tr:last-child {
   text-align: center;
   margin-bottom: 28px;
 }
-.auth-logo .a-icon { font-size: 46px; line-height: 1; }
+.auth-logo .a-icon {
+  display: block;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto;
+}
 .auth-logo h2 {
   font-family: var(--font-heading);
   font-size: 20px;

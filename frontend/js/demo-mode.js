@@ -49,7 +49,7 @@ if (isStaticDemoHost) {
         document.querySelector("#successState h2").textContent =
           "Demo: Report submitted successfully!";
         document.querySelector("#successState p").textContent =
-          "Thank you for trying the form. This was only a demo: your report was not sent or saved. Do not enter real case details.";
+          "Demo only — not sent or saved.";
         document.querySelector("#successState .ref-box").hidden = true;
         document.getElementById("formState").style.display = "none";
         document.getElementById("successState").style.display = "block";
