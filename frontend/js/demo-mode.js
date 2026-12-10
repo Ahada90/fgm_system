@@ -7,7 +7,7 @@ if (isStaticDemoHost) {
   notice.className = "alert alert-warning";
   notice.setAttribute("role", "status");
   notice.textContent =
-    "Static website preview: login, reports, and database features are unavailable. Do not enter real case details or passwords.";
+    "Static preview: you can explore the report form, but submissions, login, and database features are unavailable. Do not enter real case details or passwords.";
 
   const navbar = document.querySelector(".navbar");
   if (navbar) {
@@ -22,12 +22,11 @@ if (isStaticDemoHost) {
       event.stopImmediatePropagation();
     });
 
+    const reportForm = form.id === "reportForm";
     form
-      .querySelectorAll(
-        'input, textarea, select, button[type="submit"], button:not([type])',
-      )
+      .querySelectorAll("input, textarea, select, button")
       .forEach(function (control) {
-        control.disabled = true;
+        control.disabled = !reportForm || control.type === "submit";
       });
   });
 }
