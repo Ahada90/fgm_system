@@ -47,7 +47,7 @@ if (isStaticDemoHost) {
         }
 
         document.querySelector("#successState h2").textContent =
-          "Demo: Report submitted successfully!";
+          "Report submitted successfully!";
         document.querySelector("#successState p").textContent =
           "Demo only — not sent or saved.";
         document.querySelector("#successState .ref-box").hidden = true;
