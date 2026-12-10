@@ -339,7 +339,9 @@
             wardEl.innerHTML =
               '<p style="color:var(--text-muted); font-size:14px">No ward data yet.</p>';
           } else {
-            const max = byWard[0].cnt;
+            const max = Math.max(...byWard.map(function (w) {
+              return w.cnt;
+            }), 1);
             wardEl.innerHTML = byWard
               .map(function (w) {
                 const pct = Math.round((w.cnt / max) * 100);

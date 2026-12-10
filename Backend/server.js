@@ -15,6 +15,13 @@ const mysql   = require('mysql2/promise');
 
 const app  = express();
 const PORT = 3000;
+const MANDERA_WARDS = [
+  'Arabia Ward',
+  'Khalalio Ward',
+  'Libehia Ward',
+  'Neboi Ward',
+  'Township Ward'
+];
 
 // ── Step 1: Connect to MySQL database ───────────────────────
 const db = mysql.createPool({
@@ -24,6 +31,15 @@ const db = mysql.createPool({
   database: process.env.DB_NAME || 'fgm_system',
   charset:  'utf8mb4'
 });
+
+async function getWardCounts() {
+  const [rows] = await db.query(
+    'SELECT Ward, COUNT(*) AS cnt FROM reports WHERE Ward IN (?) GROUP BY Ward',
+    [MANDERA_WARDS]
+  );
+  const counts = new Map(rows.map(row => [row.Ward, Number(row.cnt)]));
+  return MANDERA_WARDS.map(Ward => ({ Ward, cnt: counts.get(Ward) || 0 }));
+}
 
 const sessionSecret = process.env.SESSION_SECRET ||
   (process.env.NODE_ENV === 'production' ? '' : crypto.randomBytes(32).toString('hex'));
@@ -183,7 +199,7 @@ app.put('/api/reports/:id', requireAdmin, async (req, res) => {
 app.get('/api/stats', async (req, res) => {
   try {
     const [[counts]] = await db.query(`SELECT COUNT(*) AS total, SUM(Status='Pending') AS pending, SUM(Status='Under Review') AS under_review, SUM(Status='Resolved') AS resolved, SUM(Status='Dismissed') AS dismissed, SUM(IsAnonymous=1) AS anonymous FROM reports`);
-    const [byWard]   = await db.query(`SELECT Ward, COUNT(*) cnt FROM reports WHERE Ward IS NOT NULL AND Ward!='' GROUP BY Ward ORDER BY cnt DESC`);
+    const byWard     = await getWardCounts();
     const [byType]   = await db.query(`SELECT ReportType, COUNT(*) cnt FROM reports GROUP BY ReportType ORDER BY cnt DESC`);
     const [monthly]  = await db.query(`SELECT DATE_FORMAT(CreatedAt,'%b %Y') mo, COUNT(*) cnt FROM reports WHERE CreatedAt >= DATE_SUB(NOW(),INTERVAL 6 MONTH) GROUP BY YEAR(CreatedAt),MONTH(CreatedAt) ORDER BY YEAR(CreatedAt),MONTH(CreatedAt)`);
     const [recent]   = await db.query(`SELECT ReportID, Ward, Location, ReportType, Status, CreatedAt FROM reports ORDER BY CreatedAt DESC LIMIT 10`);
@@ -304,7 +320,7 @@ app.get('/api/admin/summary', requireAdmin, async (req, res) => {
     const [[users]]   = await db.query('SELECT COUNT(*) total FROM users');
     const [[content]] = await db.query("SELECT COUNT(*) total FROM awareness_content WHERE IsPublished=1");
     const [recent]    = await db.query('SELECT r.*, u.Username FROM reports r LEFT JOIN users u ON r.UserID=u.UserID ORDER BY r.CreatedAt DESC LIMIT 8');
-    const [byWard]    = await db.query("SELECT Ward, COUNT(*) cnt FROM reports WHERE Ward IS NOT NULL AND Ward!='' GROUP BY Ward ORDER BY cnt DESC LIMIT 5");
+    const byWard      = await getWardCounts();
     res.json({ counts, users: users.total, content: content.total, recent, byWard });
   } catch (e) { res.status(500).json({ error: 'Server error.' }); }
 });

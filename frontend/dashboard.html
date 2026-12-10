@@ -351,7 +351,9 @@
             wardEl.innerHTML =
               '<p style="color:var(--text-muted)">No ward data yet.</p>';
           } else {
-            const maxCount = byWard[0].cnt; /* first is highest (sorted DESC) */
+            const maxCount = Math.max(...byWard.map(function (w) {
+              return w.cnt;
+            }), 1);
             wardEl.innerHTML = byWard
               .map(function (w) {
                 const pct = Math.round((w.cnt / maxCount) * 100);
