@@ -7,7 +7,7 @@ if (isStaticDemoHost) {
   notice.className = "alert alert-warning";
   notice.setAttribute("role", "status");
   notice.textContent =
-    "Static preview: you can explore the report form, but submissions, login, and database features are unavailable. Do not enter real case details or passwords.";
+    "Static preview: you can explore the report form, but reports cannot be submitted here. Do not enter real case details or passwords.";
 
   const navbar = document.querySelector(".navbar");
   if (navbar) {
@@ -20,13 +20,26 @@ if (isStaticDemoHost) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       event.stopImmediatePropagation();
+
+      if (form.id === "reportForm") {
+        const alertBox = document.getElementById("alertBox");
+        if (alertBox) {
+          const message = document.createElement("div");
+          message.className = "alert alert-warning";
+          message.setAttribute("role", "alert");
+          message.textContent =
+            "This public preview cannot receive or save reports. Please call 116 for help. Do not enter or submit real case details here.";
+          alertBox.replaceChildren(message);
+          message.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
     });
 
     const reportForm = form.id === "reportForm";
     form
       .querySelectorAll("input, textarea, select, button")
       .forEach(function (control) {
-        control.disabled = !reportForm || control.type === "submit";
+        control.disabled = !reportForm;
       });
   });
 }
