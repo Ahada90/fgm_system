@@ -1,6 +1,6 @@
 # 🌿 FGM Awareness & Reporting System
 
-## Bilingual: English + Somali (Af Soomaali)
+## English + Somali 
 
 ### Mandera East Sub-County, Kenya
 
